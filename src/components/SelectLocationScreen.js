@@ -4,6 +4,9 @@ import axios from 'axios';
 
 import PrimaryButton from './common/PrimaryButton';
 
+const { connect } = require('react-redux');
+const actions = require('../redux/actions');
+
 class SelectLocationScreen extends Component {
   constructor(props) {
     super(props);
@@ -22,7 +25,33 @@ class SelectLocationScreen extends Component {
   }
 
   componentWillMount() {
-    if ('geolocation' in navigator) {
+    console.log('willMount');
+  }
+
+  componentDidMount() {
+    setTimeout(() => {
+      const { service } = this.props;
+
+      if (service.location) {
+        if (service.location.label.length > 0) {
+          console.log(service.location);
+          this.refs.locationSuggestion.update(service.location.label);
+          this.refs.locationSuggestion.blur();
+          this.handleSuggestSelect(service.location);
+        }
+      }
+
+      if (service.destination) {
+        if (service.destination.label.length > 0 && this.refs.destinationSuggestion) {
+          this.refs.destinationSuggestion.update(service.destination.label);
+          this.handleDestinationSelected(service.destination);
+        } else {
+          console.log('no destinationSuggestion');
+        }
+      }
+    }, 500);
+
+    if ('geolocation' in navigator) { // eslint-disable-line
       this.setState({
         locationPossible: true
       });
@@ -33,8 +62,8 @@ class SelectLocationScreen extends Component {
     }
   }
 
-  onLocateMeClicked(event) {
-    navigator.geolocation.getCurrentPosition((position => {
+  onLocateMeClicked() {
+    navigator.geolocation.getCurrentPosition((position => { // eslint-disable-line
       const { coords } = position;
       console.log('position', position);
 
@@ -52,24 +81,26 @@ class SelectLocationScreen extends Component {
     }));
   }
 
-  onContinueClicked(event) {
+  onContinueClicked() {
     console.log('continue clicked');
   }
 
   handleSuggestSelect(suggest) {
-    console.log('Suggestion selected', suggest);
+    const { dispatch, service } = this.props;
+    dispatch(actions.setLocation(suggest));
 
-    // if we need destination, make it visible
-    this.setState({
-      destinationVisible: true
-    });
-
-    // this.enableContinueButton();
-    // else, make continue enabled
+    if (service.serviceType === 'tow') {
+      this.setState({
+        destinationVisible: true
+      });
+    } else {
+      this.enableContinueButton();
+    }
   }
 
   handleDestinationSelected(suggest) {
-    console.log('Suggestion destination selected', suggest);
+    const { dispatch } = this.props;
+    dispatch(actions.setDestination(suggest));
 
     this.enableContinueButton();
   }
@@ -91,13 +122,14 @@ class SelectLocationScreen extends Component {
           <h2>Where are you located?</h2>
           <div className='geo-input-from'>
             <Geosuggest
+              ref='locationSuggestion'
               className='geosuggest-wrapper'
               inputClassName='geosuggest-input'
               onBlur={this.onGeoSuggestBlur}
               placeholder="Street address"
               autoActivateFirstSuggest
               queryDelay={250}
-              location={new window.google.maps.LatLng(49.886083, -97.152921)}
+              location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
               radius={60}
               ignoreBlur={false}
               onSuggestSelect={this.handleSuggestSelect.bind(this)}
@@ -131,11 +163,12 @@ class SelectLocationScreen extends Component {
               <div className='geo-input-from'>
                 <Geosuggest
                   className='geosuggest-wrapper'
+                  ref='destinationSuggestion'
                   inputClassName='geosuggest-input'
                   placeholder="Street address"
                   autoActivateFirstSuggest
                   queryDelay={250}
-                  location={new window.google.maps.LatLng(49.886083, -97.152921)}
+                  location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
                   radius={60}
                   ignoreBlur={false}
                   onSuggestSelect={this.handleDestinationSelected.bind(this)}
@@ -170,4 +203,8 @@ class SelectLocationScreen extends Component {
   }
 }
 
-export default SelectLocationScreen;
+export default connect((state) => { // eslint-disable-line
+  return {
+    service: state.service,
+  };
+})(SelectLocationScreen);
