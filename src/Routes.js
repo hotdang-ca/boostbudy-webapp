@@ -9,7 +9,7 @@ const Routes = () => (
   <Router history={browserHistory}>
     <Route path='/' component={App}>
       <IndexRoute component={WelcomeScreen} />
-      <Route path="service" component={SelectServiceScreen} />
+      <Route path='service' component={SelectServiceScreen} />
     </Route>
   </Router>
 );

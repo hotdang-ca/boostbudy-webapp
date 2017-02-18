@@ -1,13 +1,18 @@
 #WelcomeScreen {
-  background-color: $color-primaryBlue;
-  width: 100vw;
-  height: 100vh;
-  overflow-x: hidden;
-  overflow-y: scroll;
+  font-family: Lato;
+  font-weight: 300;
 
   display: flex;
   align-items: center;
   flex-direction: column;
+
+  h1, h2, h3 {
+    font-weight: 300;
+  }
+
+  strong {
+    font-weight: 900;
+  }
 
   .container {
     display: flex;
@@ -16,19 +21,5 @@
 
     text-align: center;
     color: $color-white;
-  }
-
-  .logo-container {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-
-    .logo-image {
-      width: 80vw;
-      height: auto;
-      padding-top: 6px;
-      padding-bottom: 6px;
-      margin: 0px auto;
-    }
   }
 }

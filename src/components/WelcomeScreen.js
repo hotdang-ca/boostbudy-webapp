@@ -19,15 +19,6 @@ class WelcomeScreen extends Component {
   render() {
     return (
       <div id='WelcomeScreen'>
-        <h1 className='hidden'>BoostBuddy</h1>
-        <div className='logo-container'>
-          <RetinaImage
-            className='logo-image'
-            src={['/img/logo.png', '/img/logo@2x.png']}
-            checkIfRetinaImgExists={false}
-          />
-        </div>
-
         <div className='container'>
           <h2>The <strong>most efficient</strong><br />road-side assistance available.</h2>
           <PrimaryButton
