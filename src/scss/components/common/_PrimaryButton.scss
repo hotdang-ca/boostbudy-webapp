@@ -15,4 +15,8 @@
   border-width: 0px;
 
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.24), 0 0 4px 0 rgba(0, 0, 0, 0.12);
+
+  &:disabled {
+    opacity: 0.4 !important;
+  }
 }
