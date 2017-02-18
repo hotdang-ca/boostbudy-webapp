@@ -1,0 +1,98 @@
+#SelectLocationScreen {
+  font-family: Lato;
+  font-weight: 300;
+
+  margin-left: 16px;
+  margin-right: 16px;
+
+  margin-top: 64px;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  .container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+
+    .geo-input-from {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: row;
+      align-content: stretch;
+
+      .icon {
+        background: url(/img/geolocation.png) no-repeat scroll 0px 7px;
+        background-color: $color-white;
+        width: 32px;
+        height: 40px;
+        margin-top: 4px;
+        border: 0px;
+        z-index: 20;
+      }
+
+      .empty-space {
+        background-color: $color-white;
+        width: 32px;
+        height: 40px;
+        margin-top: 4px;
+        z-index: -20;
+      }
+    }
+
+    .geo-input-to {
+      width: 100%;
+      margin-right: 8px;
+    }
+
+    input {
+      margin-right: -32px !important;
+    }
+
+    .geosuggest-wrapper {
+      margin-right: -30px;
+
+      .geosuggest-input {
+      }
+
+      .geosuggest__input {
+        height: 44px;
+        min-width: 100%;
+        max-width: 100%;
+        width: 100vw;
+      }
+
+      .geosuggest__suggests--hidden {
+        max-height: 0;
+        overflow: hidden;
+        border-width: 0;
+      }
+
+      .geosuggest__suggests-wrapper {
+        padding: 6px;
+      }
+
+      .geosuggest__item--active {
+        background: #267dc0;
+        color: #fff;
+      }
+    }
+  }
+
+  ul {
+    margin: 0px;
+    padding-left: 6px;
+    padding-right: 6px;
+    list-style: none;
+    li {
+      border-bottom: 1px solid #efefef;
+    }
+  }
+
+  h1, h2, h3 {
+    font-weight: 300;
+    color: $color-white;
+  }
+}

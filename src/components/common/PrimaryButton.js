@@ -1,10 +1,11 @@
 import React from 'react';
 
-const PrimaryButton = ({ title, onClick, additionalStyles }) => (
+const PrimaryButton = ({ title, onClick, additionalStyles, disabled }) => (
   <button
     className='primary-button'
     onClick={onClick}
     style={additionalStyles}
+    disabled={disabled}
   >
     {title}
   </button>
