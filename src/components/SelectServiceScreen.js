@@ -1,10 +1,14 @@
 import React from 'react';
+import { browserHistory } from 'react-router';
 
 import ServiceDescriptionItem from './common/ServiceDescriptionItem';
 
 class SelectServiceScreen extends React.Component {
+  
   handleServiceClicked(serviceType, clickEvent) {
     console.log('serviceType: ', serviceType);
+    // TODO: store in redux the service type
+    browserHistory.push('/location');
   }
 
   render() {
