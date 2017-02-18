@@ -1,10 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import App from './App';
+
+import Routes from './Routes';
 
 import './main.css';
 
 ReactDOM.render(
-  <App />,
-  document.getElementById('root')
+    <Routes />,
+    document.getElementById('root') // eslint-disable-line no-undef
 );

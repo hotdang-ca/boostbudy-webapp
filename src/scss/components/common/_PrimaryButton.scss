@@ -1,0 +1,18 @@
+.primary-button {
+  background-color: $color-primaryGreen;
+  color: $color-primaryBlue;
+  font-size: 1.2em;
+  font-weight: 600;
+  min-width: 120px;
+  height: 64px;
+  padding: 18px;
+
+  width: 100%;
+  margin-left: 16px;
+  margin-right: 16px;
+
+  border-radius: 6px;
+  border-width: 0px;
+
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.24), 0 0 4px 0 rgba(0, 0, 0, 0.12);
+}

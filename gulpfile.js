@@ -6,7 +6,7 @@ var gulp = require('gulp'),
     fs = require('fs');
 
 gulp.task('watch', function() {
-    gulp.watch(['./src/scss/**/*.{scss,sass}'], ['sass']);
+    gulp.watch(['./src/scss/**/*.{scss,sass}'], ['scss']);
 });
 
 gulp.task('scss', function() {
@@ -23,6 +23,6 @@ gulp.task('scss', function() {
         .pipe(gulp.dest('./src'));
 });
 
-gulp.task('build', ['sass']);
+gulp.task('build', ['scss']);
 
 gulp.task('default', ['build', 'watch']);
