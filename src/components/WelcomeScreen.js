@@ -1,4 +1,6 @@
 import React, { Component } from 'react';
+import { browserHistory } from 'react-router';
+
 import RetinaImage from 'react-retina-image';
 
 import PrimaryButton from './common/PrimaryButton';
@@ -13,7 +15,7 @@ class WelcomeScreen extends Component {
 
   handleGetHelpClicked(clickEvent) {
     clickEvent.preventDefault();
-    console.log('get help!');
+    browserHistory.push('/service');
   }
 
   render() {

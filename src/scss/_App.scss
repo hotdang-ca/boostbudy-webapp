@@ -2,10 +2,18 @@
   background-color: $color-primaryBlue;
   width: 100vw;
   height: 100vh;
+  margin-top: 64px;
   overflow-x: hidden;
   overflow-y: scroll;
 
   .logo-container {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    width: 100vw;
+    height: 64px;
+    background-color: $color-primaryBlue;
+
     display: flex;
     align-items: center;
     flex-direction: row;
