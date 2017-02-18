@@ -64,7 +64,7 @@ class SelectLocationScreen extends Component {
       destinationVisible: true
     });
 
-    this.enableContinueButton();
+    // this.enableContinueButton();
     // else, make continue enabled
   }
 
