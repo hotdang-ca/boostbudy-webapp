@@ -3,11 +3,17 @@ import { browserHistory } from 'react-router';
 
 import ServiceDescriptionItem from './common/ServiceDescriptionItem';
 
+const { connect } = require('react-redux');
+const actions = require('../redux/actions');
+
 class SelectServiceScreen extends React.Component {
-  
-  handleServiceClicked(serviceType, clickEvent) {
+
+  handleServiceClicked(serviceType) {
     console.log('serviceType: ', serviceType);
-    // TODO: store in redux the service type
+
+    const { dispatch } = this.props;
+    dispatch(actions.setServiceType(serviceType));
+
     browserHistory.push('/location');
   }
 
@@ -19,35 +25,35 @@ class SelectServiceScreen extends React.Component {
           <li>
             <ServiceDescriptionItem
               title='Jump Start'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'jump')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Tire Change'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'tire')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Fuel Delivery'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'fuel')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Lockout'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'lockout')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Towing'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'tow')}
             />
           </li>
@@ -58,4 +64,4 @@ class SelectServiceScreen extends React.Component {
   }
 }
 
-export default SelectServiceScreen;
+export default connect()(SelectServiceScreen);

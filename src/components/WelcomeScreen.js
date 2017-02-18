@@ -1,8 +1,6 @@
 import React, { Component } from 'react';
 import { browserHistory } from 'react-router';
 
-import RetinaImage from 'react-retina-image';
-
 import PrimaryButton from './common/PrimaryButton';
 import PulseArrow from './common/PulseArrow';
 
