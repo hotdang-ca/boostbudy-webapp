@@ -1,26 +1,26 @@
 import React, { Component } from 'react';
+import { browserHistory } from 'react-router';
+
 import RetinaImage from 'react-retina-image';
 
-import PrimaryButton from './components/common/PrimaryButton';
-import PulseArrow from './components/common/PulseArrow';
+import PrimaryButton from './common/PrimaryButton';
+import PulseArrow from './common/PulseArrow';
 
-class BoostbuddyApp extends Component {
-  compoentWillMount() {
-    console.log('BoostbuddyApp');
+class WelcomeScreen extends Component {
+  constructor(props) {
+    super(props);
+
+    this.handleGetHelpClicked = this.handleGetHelpClicked.bind(this);
+  }
+
+  handleGetHelpClicked(clickEvent) {
+    clickEvent.preventDefault();
+    browserHistory.push('/service');
   }
 
   render() {
     return (
-      <div id='BoostbuddyApp'>
-        <h1 className='hidden'>BoostBuddy</h1>
-        <div className='logo-container'>
-          <RetinaImage
-            className='logo-image'
-            src={['/img/logo.png', '/img/logo@2x.png']}
-            checkIfRetinaImgExists={false}
-          />
-        </div>
-
+      <div id='WelcomeScreen'>
         <div className='container'>
           <h2>The <strong>most efficient</strong><br />road-side assistance available.</h2>
           <PrimaryButton
@@ -28,6 +28,7 @@ class BoostbuddyApp extends Component {
             additionalStyles={{
               marginTop: '64px'
             }}
+            onClick={this.handleGetHelpClicked}
           />
         </div>
 
@@ -42,4 +43,4 @@ class BoostbuddyApp extends Component {
   }
 }
 
-export default BoostbuddyApp;
+export default WelcomeScreen;
