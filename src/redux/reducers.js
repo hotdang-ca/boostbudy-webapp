@@ -2,10 +2,11 @@ const defaultState = {
   serviceType: undefined,
   location: {},
   destination: {},
-  firstName: undefined,
-  lastName: undefined,
+  firstname: undefined,
+  lastname: undefined,
   email: undefined,
   phone: undefined,
+  carDescription: undefined,
   dispatchNumber: undefined
 };
 
@@ -20,17 +21,34 @@ export const serviceRequestReducer = (state = defaultState, action) => {
     case 'SET_DESTINATION': {
       return { ...state, destination: action.destination };
     }
+    case 'SET_FIRST_NAME': {
+      return { ...state, firstname: action.firstname };
+    }
+    case 'SET_LAST_NAME': {
+      return { ...state, lastname: action.lastname };
+    }
+    case 'SET_EMAIL': {
+      return { ...state, email: action.email };
+    }
+    case 'SET_PHONE_NUMBER': {
+      return { ...state, phone: action.phone };
+    }
+    case 'SET_CAR_DESCRIPTION': {
+      return { ...state, carDescription: action.carDescription };
+    }
+
     case 'RESTORE_CACHE': {
-      const { serviceType, location, destination, firstName,
-              lastName, email, phone, dispatchNumber } = action.cache;
+      const { serviceType, location, destination, firstname,
+              lastname, email, phone, carDescription, dispatchNumber } = action.cache;
       return {
         serviceType,
         location,
         destination,
-        firstName,
-        lastName,
+        firstname,
+        lastname,
         email,
         phone,
+        carDescription,
         dispatchNumber
       };
     }

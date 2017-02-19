@@ -25,3 +25,38 @@ export const setDestination = (destination) => {// eslint-disable-line
     destination
   };
 };
+
+export const setFirstname = (firstname) => {
+  return {
+    type: 'SET_FIRST_NAME',
+    firstname
+  };
+};
+
+export const setLastname = (lastname) => {
+  return {
+    type: 'SET_LAST_NAME',
+    lastname
+  };
+};
+
+export const setPhoneNumber = (phone) => {
+  return {
+    type: 'SET_PHONE_NUMBER',
+    phone
+  };
+};
+
+export const setEmail = (email) => {
+  return {
+    type: 'SET_EMAIL',
+    email
+  };
+};
+
+export const setCarDescription = (carDescription) => {
+  return {
+    type: 'SET_CAR_DESCRIPTION',
+    carDescription
+  };
+};

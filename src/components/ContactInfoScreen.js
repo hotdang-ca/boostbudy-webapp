@@ -2,7 +2,88 @@ import React, { Component } from 'react';
 
 import PrimaryButton from './common/PrimaryButton';
 
+const { showSnackbar } = require('../utils/Utils');
+const { connect } = require('react-redux');
+const actions = require('../redux/actions');
+
 class ContactInfoScreen extends Component {
+
+  componentDidMount() {
+    const { firstname, lastname, email, phone, carDescription } = this.props.service;
+    console.log(this.props);
+
+    this.refs.firstname.value = firstname || '';
+    this.refs.lastname.value = lastname || '';
+    this.refs.email.value = email || '';
+    this.refs.phone.value = phone || '';
+    this.refs.carDescription.value = carDescription || '';
+  }
+
+  emailIsValid(email) {
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(email);
+  }
+
+  phoneIsValid(phone) {
+    const re = /^(\(?[0-9]{3}\)?)((\s|\-){1})?[0-9]{3}((\s|\-){1})?[0-9]{4}$/;
+    return re.test(phone);
+  }
+
+  handleContinueClicked(e) {
+    if (!this.refs.firstname.value
+        || !this.refs.lastname.value
+        || !this.refs.email.value
+        || !this.refs.phone.value
+        || !this.refs.carDescription.value) {
+          showSnackbar('You\'re likely missing something. All fields must be filled out.');
+    } else {
+      if (!this.phoneIsValid(this.refs.phone.value)) {
+        showSnackbar('Phone number doesn\'t seem quite right.');
+        this.refs.phone.focus();
+        return;
+      }
+
+      if (!this.emailIsValid(this.refs.email.value)) {
+        showSnackbar('Email address does\'nt seem quite right.');
+        this.refs.email.focus();
+        return;
+      }
+
+      if (this.refs.carDescription.value.length < 10) {
+        showSnackbar('Your vehicle\'s description seems a little too vague.');
+        this.refs.carDescription.focus();
+        return;
+      }
+
+      // still here? You're probably valid
+      console.log('All fields are valid!');
+      // TODO... send ALL data to server to create a service request
+    }
+  }
+
+  onFieldChanged(e) {
+    const { dispatch } = this.props;
+    switch (e.target.name) {
+      case 'firstname':
+        dispatch(actions.setFirstname(e.target.value));
+        break;
+      case 'lastname':
+        dispatch(actions.setLastname(e.target.value));
+        break;
+      case 'email':
+        dispatch(actions.setEmail(e.target.value));
+        break;
+      case 'phone':
+        dispatch(actions.setPhoneNumber(e.target.value));
+        break;
+      case 'car':
+        dispatch(actions.setCarDescription(e.target.value));
+        break;
+      default:
+        // wut?
+    }
+  }
+
   render() {
     return (
       <div id='ContactInfoScreen'>
@@ -14,14 +95,14 @@ class ContactInfoScreen extends Component {
               <label htmlFor='firstname'>
                 First name
               </label>
-              <input name='firstname' id='firstname' type='text' placeholder='First name' />
+              <input ref="firstname" onChange={this.onFieldChanged.bind(this)} name='firstname' id='firstname' type='text' placeholder='First name' />
             </div>
 
             <div className='input-group'>
               <label htmlFor='lastname'>
                 Last name
               </label>
-              <input  name='lastname' id='lastname' type='text' placeholder='Last name' />
+              <input ref="lastname" onChange={this.onFieldChanged.bind(this)} name='lastname' id='lastname' type='text' placeholder='Last name' />
             </div>
           </div>
 
@@ -30,7 +111,7 @@ class ContactInfoScreen extends Component {
               <label htmlFor='email'>
                 Email address
               </label>
-              <input  name='email' id='email' className='fullwidth' type='email' placeholder='Email address' />
+              <input ref="email" onChange={this.onFieldChanged.bind(this)} name='email' id='email' className='fullwidth' type='email' placeholder='Email address' />
             </div>
           </div>
 
@@ -39,7 +120,7 @@ class ContactInfoScreen extends Component {
               <label htmlFor='phone'>
                 Phone Number
               </label>
-              <input name='phone' id='phone' className='fullwidth' type='phone' placeholder='Phone Number' />
+              <input ref="phone" onChange={this.onFieldChanged.bind(this)} name='phone' id='phone' className='fullwidth' type='phone' placeholder='Phone Number' />
             </div>
           </div>
 
@@ -47,14 +128,14 @@ class ContactInfoScreen extends Component {
             <label htmlFor='car'>
               Describe your car
             </label><br/>
-            <input name='car' id='car' className='fullwidth' type='text' placeholder='Describe your car, eg: Blue 94 Camero' />
+            <input ref="carDescription" onChange={this.onFieldChanged.bind(this)} name='car' id='car' className='fullwidth' type='text' placeholder='Describe your car, eg: Blue 94 Camero' />
           </div>
 
           <div style={{ width: '100%', marginLeft: '16px', marginRight: '16px', marginTop: '32px' }}>
             <PrimaryButton
               additionalStyles={{ marginTop: '0px', marginLeft: '0px', marginRight: '0px' }}
               title='Continue'
-              onClick={this.handleContinueClicked}
+              onClick={this.handleContinueClicked.bind(this)}
             />
           </div>
         </div>
@@ -63,4 +144,8 @@ class ContactInfoScreen extends Component {
   }
 }
 
-export default ContactInfoScreen;
+export default connect((state) => { // eslint-disable-line
+  return {
+    service: state.service,
+  };
+})(ContactInfoScreen);
