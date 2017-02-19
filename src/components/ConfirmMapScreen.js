@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import axios from 'axios';
+import { browserHistory } from 'react-router';
 
 import SelectPositionMap from './common/SelectPositionMap';
 
@@ -82,7 +83,7 @@ class ConfirmMapScreen extends Component {
   }
 
   handleContinueClicked() {
-    console.log('continue clicked.');
+    browserHistory.push('/contact-info');
   }
 
   render() {
