@@ -6,7 +6,7 @@ const SelectPositionMap = withGoogleMap(props => (
     <GoogleMap
       ref={props.onMapLoad}
       defaultZoom={props.markers.length > 1 ? 12 : 18}
-      defaultCenter={props.markers[0].position}
+      defaultCenter={props.markers.length > 0 ? props.markers[0].position : null}
       onClick={props.onMapClick}
     >
       {props.markers.map((marker) => (

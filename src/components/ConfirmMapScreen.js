@@ -23,6 +23,7 @@ class ConfirmMapScreen extends Component {
 
     if (service) {
       if (service.location) {
+        console.log('adding origin');
         // which should pretty much always be the case
         markers.push(new maps.Marker({
           position: service.location.location,
@@ -33,6 +34,7 @@ class ConfirmMapScreen extends Component {
       }
 
       if (service.destination) {
+        console.log('adding destination');
         // sometimes... we don't have this.
         markers.push(new maps.Marker({
           position: service.destination.location,
