@@ -23,6 +23,7 @@ const SelectPositionMap = withGoogleMap(props => (
         <PrimaryButton
           additionalStyles={{ marginTop: '32px', marginLeft: '0px', marginRight: '0px' }}
           title={props.continueButtonTitle}
+          onClick={props.onContinueClicked}
         />
       </div>
     </GoogleMap>
