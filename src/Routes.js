@@ -7,6 +7,7 @@ import WelcomeScreen from './components/WelcomeScreen';
 import SelectServiceScreen from './components/SelectServiceScreen';
 import SelectLocationScreen from './components/SelectLocationScreen';
 import ConfirmMapScreen from './components/ConfirmMapScreen';
+import ContactInfoScreen from './components/ContactInfoScreen';
 
 const Routes = () => (
   <Router history={browserHistory}>
@@ -17,9 +18,11 @@ const Routes = () => (
       <Route path='service' component={SelectServiceScreen} />
       <Route path='location' component={SelectLocationScreen} />
       <Route path='location/map' component={ConfirmMapScreen} />
-    </Route>
+      <Route path='/contact-info' component={ContactInfoScreen} />
 
-    <Route path='*' component={Utils} />
+      {/* This is probably the Miss screen... */}
+      <Route path='*' component={Utils} />
+    </Route>
   </Router>
 );
 

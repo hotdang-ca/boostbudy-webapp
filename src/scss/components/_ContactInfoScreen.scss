@@ -1,0 +1,84 @@
+#ContactInfoScreen {
+  font-family: Lato;
+  font-weight: 300;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  h1, h2, h3 {
+    font-weight: 300;
+    color: $color-white;
+  }
+
+  strong {
+    font-weight: 900;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: $color-white;
+
+    .contact-name {
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      align-content: space-between;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      .input-group {
+        width: 48%;
+      }
+    }
+
+    .contact-email {
+      width: 100%;
+      display: flex;
+      align-content: space-between;
+    }
+
+    .contact-phone {
+      width: 100%;
+      display: flex;
+      align-content: space-between;
+    }
+
+    .contact-car {
+      width: 100%;
+      display: flex;
+      margin-top: 44px;
+      align-content: space-between;
+    }
+
+    input {
+      height: 36px;
+      width: 90%;
+      margin-top: 16px;
+
+      padding: 8px;
+      color: $color-black;
+
+      &.fullwidth {
+        width: 100%;
+      }
+    }
+
+    label {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      padding-top: 8px;
+    }
+  }
+}
