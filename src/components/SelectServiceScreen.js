@@ -25,35 +25,35 @@ class SelectServiceScreen extends React.Component {
           <li>
             <ServiceDescriptionItem
               title='Jump Start'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
+              description='Dead Battery? We will immediately get you running and on your way!' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'jump')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Tire Change'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
+              description='Have a flat? We will change it for you as you stay warm and enjoy the tunes!' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'tire')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Fuel Delivery'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
+              description='Ran out of gas? Don’t worry we will bring you 10 Litres right away!' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'fuel')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
-              title='Lockout'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
+              title='Locked Keys Inside'
+              description='Don’t stress - We will be right there to let you in!' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'lockout')}
             />
           </li>
           <li>
             <ServiceDescriptionItem
               title='Towing'
-              description='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' // eslint-disable-line
+              description='It’s quick and easy, we will immediately move your vehicle to where you need it.' // eslint-disable-line
               onClick={this.handleServiceClicked.bind(this, 'tow')}
             />
           </li>

@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import Geosuggest from 'react-geosuggest';
 import axios from 'axios';
+import { browserHistory } from 'react-router';
 
 import PrimaryButton from './common/PrimaryButton';
 
@@ -82,7 +83,7 @@ class SelectLocationScreen extends Component {
   }
 
   onContinueClicked() {
-    console.log('continue clicked');
+    browserHistory.push('/location/map');
   }
 
   handleSuggestSelect(suggest) {
