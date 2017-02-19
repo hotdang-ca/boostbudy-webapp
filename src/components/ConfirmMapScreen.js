@@ -87,7 +87,7 @@ class ConfirmMapScreen extends Component {
     return (
       <div id="ConfirmMapScreen">
         { this.state.distanceText
-          ? <div id="distanceText">This tow would add a distance of about {this.state.distanceText}</div>
+          ? <div id="distanceText"><h4>This tow would add a distance of about {this.state.distanceText}</h4></div>
           : null
         }
         <SelectPositionMap
