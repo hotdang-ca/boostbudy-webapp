@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import axios from 'axios';
 import { browserHistory } from 'react-router';
 
 import SelectPositionMap from './common/SelectPositionMap';
@@ -12,7 +11,8 @@ class ConfirmMapScreen extends Component {
     super(props);
     this.state = {
       markers: [],
-      distanceText: undefined
+      distanceText: undefined,
+      mapIsReady: false,
     };
   }
 
@@ -44,31 +44,45 @@ class ConfirmMapScreen extends Component {
           key: 'destination',
         }));
 
-        axios.get('https://maps.googleapis.com/maps/api/distancematrix/json', {
-          params: {
-            units: 'metric',
-            origins: `${service.location.location.lat},${service.location.location.lng}`,
-            destinations: `${service.destination.location.lat},${service.destination.location.lng}`,
-            key: '***REMOVED***'
+
+        const origin = new maps.LatLng(
+          service.location.location.lat,
+          service.location.location.lng);
+
+        const destination = new maps.LatLng(
+          service.destination.location.lat,
+          service.destination.location.lng);
+
+        const distanceService = new maps.DistanceMatrixService();
+        distanceService.getDistanceMatrix({
+          origins: [origin],
+          destinations: [destination],
+          travelMode: 'DRIVING',
+          drivingOptions: {
+            departureTime: new Date(Date.now() + (60 * 15 * 1000)),
+            trafficModel: 'pessimistic'
+          },
+          avoidHighways: false,
+          avoidTolls: true,
+        }, (response, status) => {
+          if (status === 'OK') {
+            if (response.rows) {
+              if (response.rows[0].elements && response.rows[0].elements.length > 0) {
+                const directions = response.data.rows[0].elements[0];
+                const distance = directions.distance;
+                const distanceText = distance.text;
+                console.log(distanceText);
+                this.setState({
+                  markers,
+                  distanceText
+                });
+              } else {
+                this.setState({
+                  markers
+                });
+              }
+            }
           }
-        }).then(response => {
-          console.log(response.data.rows[0]);
-          if (response.data.rows[0].elements && response.data.rows[0].elements.length > 0) {
-            const directions = response.data.rows[0].elements[0];
-            const distance = directions.distance;
-            const distanceText = distance.text;
-            console.log(distanceText);
-            this.setState({
-              markers,
-              distanceText
-            });
-          } else {
-            this.setState({
-              markers
-            });
-          }
-        }).catch(error => {
-          console.log(error);
         });
       }
     } else {
@@ -90,7 +104,10 @@ class ConfirmMapScreen extends Component {
     return (
       <div id="ConfirmMapScreen">
         { this.state.distanceText
-          ? <div id="distanceText"><h4>This tow would add a distance of about {this.state.distanceText}</h4></div>
+          ?
+            <div id="distanceText">
+              <h4>This tow would add a distance of about {this.state.distanceText}</h4>
+            </div>
           : null
         }
         <SelectPositionMap
