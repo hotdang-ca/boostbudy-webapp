@@ -68,7 +68,7 @@ class ConfirmMapScreen extends Component {
           if (status === 'OK') {
             if (response.rows) {
               if (response.rows[0].elements && response.rows[0].elements.length > 0) {
-                const directions = response.data.rows[0].elements[0];
+                const directions = response.rows[0].elements[0];
                 const distance = directions.distance;
                 const distanceText = distance.text;
                 console.log(distanceText);
