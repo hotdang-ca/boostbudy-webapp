@@ -68,16 +68,17 @@ class SelectLocationScreen extends Component {
       const { coords } = position;
       console.log('position', position);
 
-      axios.get('https://maps.googleapis.com/maps/api/place/nearbysearch/json', {
-        params: {
-          location: `${coords.latitude},${coords.longitude}`,
-          radius: 20,
-          key: '***REMOVED***'
+      const geocoder = new window.google.maps.Geocoder();
+      const latlng = new window.google.maps.LatLng(coords.latitude, coords.longitude);
+      geocoder.geocode({ location: latlng }, (results, status) => {
+        if (status === 'OK') {
+          if (results[1]) {
+            const address = results[1].formatted_address;
+            this.refs.locationSuggestion.value = address;
+          }
+        } else {
+          console.log('could not determine your nearest address');
         }
-      }).then(response => {
-        console.log(response);
-      }).catch(error => {
-        console.log(error);
       });
     }));
   }
