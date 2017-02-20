@@ -33,7 +33,7 @@ class SelectLocationScreen extends Component {
     setTimeout(() => {
       const { service } = this.props;
 
-      if (service.location) {
+      if (service.location && service.location.label) {
         if (service.location.label.length > 0) {
           console.log(service.location);
           this.refs.locationSuggestion.update(service.location.label);
@@ -70,14 +70,18 @@ class SelectLocationScreen extends Component {
 
       const geocoder = new window.google.maps.Geocoder();
       const latlng = new window.google.maps.LatLng(coords.latitude, coords.longitude);
+
       geocoder.geocode({ location: latlng }, (results, status) => {
         if (status === 'OK') {
+          console.log('results', results);
           if (results[1]) {
             const address = results[1].formatted_address;
             this.refs.locationSuggestion.value = address;
+          } else {
+            console.log('no results[1]');
           }
         } else {
-          console.log('could not determine your nearest address');
+          console.log('could not determine your nearest address', status);
         }
       });
     }));
