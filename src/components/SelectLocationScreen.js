@@ -74,11 +74,11 @@ class SelectLocationScreen extends Component {
       geocoder.geocode({ location: latlng }, (results, status) => {
         if (status === 'OK') {
           console.log('results', results);
-          if (results[1]) {
-            const address = results[1].formatted_address;
-            this.refs.locationSuggestion.value = address;
+          if (results[0]) {
+            const nearestAddress = results[0].formatted_address;
+            this.refs.locationSuggestion.update(nearestAddress);
           } else {
-            console.log('no results[1]');
+            console.log('no results[0]');
           }
         } else {
           console.log('could not determine your nearest address', status);
@@ -129,6 +129,7 @@ class SelectLocationScreen extends Component {
           <div className='geo-input-from'>
             <Geosuggest
               ref='locationSuggestion'
+              id='locationSuggestion'
               className='geosuggest-wrapper'
               inputClassName='geosuggest-input'
               onBlur={this.onGeoSuggestBlur}
