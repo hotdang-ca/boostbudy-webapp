@@ -1,10 +1,11 @@
 import React, { Component } from 'react';
 import { browserHistory } from 'react-router';
 
-import SelectPositionMap from './common/SelectPositionMap';
+// import SelectPositionMap from './common/SelectPositionMap';
+import PrimaryButton from './common/PrimaryButton';
 
 const { connect } = require('react-redux');
-const { showSnackbar } = require('../utils/Utils');
+// const { showSnackbar } = require('../utils/Utils');
 
 class ConfirmMapScreen extends Component {
   constructor(props) {
@@ -13,7 +14,10 @@ class ConfirmMapScreen extends Component {
       markers: [],
       distanceText: undefined,
       mapIsReady: false,
+      staticImageUrl: undefined
     };
+
+    // this.onMapLoad = this.onMapLoad.bind(this);
   }
 
   componentWillMount() {
@@ -21,10 +25,15 @@ class ConfirmMapScreen extends Component {
     const { maps } = window.google;
 
     const markers = [];
+    let staticImageUrl;
 
     if (service) {
       if (service.location) {
         console.log('adding origin');
+
+        staticImageUrl = `https://maps.googleapis.com/maps/api/staticmap?autoscale=2&size=${document.documentElement.clientWidth}x400&maptype=roadmap&key=***REMOVED***&format=png&visual_refresh=true`;
+        staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.location.location.lat},${service.location.location.lng}`; // eslint-disable-line
+
         // which should pretty much always be the case
         markers.push(new maps.Marker({
           position: service.location.location,
@@ -44,7 +53,6 @@ class ConfirmMapScreen extends Component {
           key: 'destination',
         }));
 
-
         const origin = new maps.LatLng(
           service.location.location.lat,
           service.location.location.lng);
@@ -52,6 +60,9 @@ class ConfirmMapScreen extends Component {
         const destination = new maps.LatLng(
           service.destination.location.lat,
           service.destination.location.lng);
+
+        // staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.location.location.lat},${service.location.location.lng}`; // eslint-disable-line
+        staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.destination.location.lat},${service.destination.location.lng}`; // eslint-disable-line
 
         const distanceService = new maps.DistanceMatrixService();
         distanceService.getDistanceMatrix({
@@ -71,21 +82,31 @@ class ConfirmMapScreen extends Component {
                 const directions = response.rows[0].elements[0];
                 const distance = directions.distance;
                 const distanceText = distance.text;
+
                 console.log(distanceText);
+
+
                 this.setState({
+                  staticImageUrl,
                   markers,
                   distanceText
                 });
               } else {
                 this.setState({
-                  markers
+                  markers,
+                  staticImageUrl
                 });
               }
             }
           }
         });
+      } else {
+        this.setState({
+          markers,
+          staticImageUrl
+        });
       }
-    } else {
+    } else { // this should never happen
       this.setState({
         markers
       });
@@ -101,27 +122,28 @@ class ConfirmMapScreen extends Component {
   }
 
   render() {
+    const { markers, staticImageUrl, distanceText } = this.state;
+    console.log('markers: ', markers.length);
+
     return (
       <div id="ConfirmMapScreen">
         { this.state.distanceText
           ?
             <div id="distanceText">
-              <h4>This tow would add a distance of about {this.state.distanceText}</h4>
+              <h4>This tow would add a distance of about {distanceText}</h4>
             </div>
           : null
         }
-        <SelectPositionMap
-          googleMapURL='https://maps.googleapis.com/maps/api/js?v=3.exp'
-          containerElement={<div id='SelectPositionMap' />}
-          mapElement={<div style={{ height: '70%' }} />}
-          onMapLoad={() => { console.log('onMapLoad'); }}
-          onMapClick={() => { console.log('onMapClick'); }}
-          onMarkerClick={(message) => { showSnackbar(message); }}
-          onMarkerRightClick={(key) => { console.log('onMarkerRightClick', key); }}
-          markers={this.state.markers}
-          continueButtonTitle='Continue'
-          onContinueClicked={this.handleContinueClicked.bind(this)}
-        />
+
+        <img alt="Confirm your location" src={staticImageUrl} />
+
+        <div style={{ marginLeft: '16px', marginRight: '16px' }}>
+          <PrimaryButton
+            additionalStyles={{ marginTop: '32px', marginLeft: '0px', marginRight: '0px' }}
+            title={'Continue'}
+            onClick={this.handleContinueClicked.bind(this)}
+          />
+        </div>
       </div>
     );
   }
