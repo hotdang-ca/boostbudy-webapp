@@ -62,12 +62,12 @@ class ContactInfoScreen extends Component {
       // still here? You're probably valid
       console.log('All fields are valid!');
 
-      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination } = this.props.service;
+      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination, distanceValue } = this.props.service;
       this.setState({
         isLoading: true
       });
 
-      axios.post('https://api.boostbuddy.ca/api/v0/service/request', {
+      const postRequest = {
         firstname,
         lastname,
         email,
@@ -80,7 +80,20 @@ class ContactInfoScreen extends Component {
           label: location.label,
           description: location.description
         }
-      }).then(response => {
+      };
+
+      if (destination && destination.label) {
+        postRequest.destination = {
+          lat: `${destination.location.lat}`,
+          lng: `${destination.location.lng}`,
+          label: destination.label,
+          description: destination.description,
+          quoted_distance: `${distanceValue}`
+        };
+      }
+      console.log(postRequest);
+
+      axios.post('https://api.boostbuddy.ca/api/v0/service/request', postRequest).then(response => {
         console.log('response', response);
       }).catch(error => {
         console.log('error', error);
@@ -121,7 +134,7 @@ class ContactInfoScreen extends Component {
     this.refs.phone.value = phone || '';
     this.refs.carDescription.value = carDescription || '';
   }
-  
+
   render() {
     return (
       <div id='ContactInfoScreen'>

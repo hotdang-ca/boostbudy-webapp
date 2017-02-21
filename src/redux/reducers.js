@@ -36,10 +36,13 @@ export const serviceRequestReducer = (state = defaultState, action) => {
     case 'SET_CAR_DESCRIPTION': {
       return { ...state, carDescription: action.carDescription };
     }
+    case 'SET_DISTANCE': {
+      return { ...state, distanceValue: action.distanceValue };
+    }
 
     case 'RESTORE_CACHE': {
       const { serviceType, location, destination, firstname,
-              lastname, email, phone, carDescription, dispatchNumber } = action.cache;
+              lastname, email, phone, carDescription, dispatchNumber, distanceValue } = action.cache;
       return {
         serviceType,
         location,
@@ -49,7 +52,8 @@ export const serviceRequestReducer = (state = defaultState, action) => {
         email,
         phone,
         carDescription,
-        dispatchNumber
+        dispatchNumber,
+        distanceValue
       };
     }
     default:

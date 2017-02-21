@@ -60,3 +60,10 @@ export const setCarDescription = (carDescription) => {
     carDescription
   };
 };
+
+export const setDistanceValue = (distanceValue) => {
+  return {
+    type: 'SET_DISTANCE',
+    distanceValue
+  };
+};
