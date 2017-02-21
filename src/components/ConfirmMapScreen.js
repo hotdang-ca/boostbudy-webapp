@@ -5,6 +5,8 @@ import { browserHistory } from 'react-router';
 import PrimaryButton from './common/PrimaryButton';
 
 const { connect } = require('react-redux');
+const actions = require('../redux/actions');
+
 // const { showSnackbar } = require('../utils/Utils');
 
 class ConfirmMapScreen extends Component {
@@ -21,7 +23,7 @@ class ConfirmMapScreen extends Component {
   }
 
   componentWillMount() {
-    const { service } = this.props;
+    const { service, dispatch } = this.props;
     const { maps } = window.google;
 
     const markers = [];
@@ -82,9 +84,8 @@ class ConfirmMapScreen extends Component {
                 const directions = response.rows[0].elements[0];
                 const distance = directions.distance;
                 const distanceText = distance.text;
-
-                console.log(distanceText);
-
+                const distanceValue = distance.value;
+                dispatch(actions.setDistanceValue(distanceValue));
 
                 this.setState({
                   staticImageUrl,
