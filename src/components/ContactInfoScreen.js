@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import axios from 'axios';
 
 import PrimaryButton from './common/PrimaryButton';
 
@@ -8,15 +9,18 @@ const actions = require('../redux/actions');
 
 class ContactInfoScreen extends Component {
 
-  componentDidMount() {
-    const { firstname, lastname, email, phone, carDescription } = this.props.service;
-    console.log(this.props);
+  constructor(props) {
+    super(props);
 
-    this.refs.firstname.value = firstname || '';
-    this.refs.lastname.value = lastname || '';
-    this.refs.email.value = email || '';
-    this.refs.phone.value = phone || '';
-    this.refs.carDescription.value = carDescription || '';
+    this.state = {
+      isLoading: false
+    };
+
+    this.loadCache = this.loadCache.bind(this);
+  }
+
+  componentDidMount() {
+    this.loadCache();
   }
 
   emailIsValid(email) {
@@ -57,7 +61,30 @@ class ContactInfoScreen extends Component {
 
       // still here? You're probably valid
       console.log('All fields are valid!');
-      // TODO... send ALL data to server to create a service request
+
+      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination } = this.props.service;
+      this.setState({
+        isLoading: true
+      });
+
+      axios.post('https://api.boostbuddy.ca/api/v0/service/request', {
+        firstname,
+        lastname,
+        email,
+        phone,
+        car_description: carDescription,
+        service_type: serviceType,
+        origin: {
+          lat: `${location.location.lat}`,
+          lng: `${location.location.lng}`,
+          label: location.label,
+          description: location.description
+        }
+      }).then(response => {
+        console.log('response', response);
+      }).catch(error => {
+        console.log('error', error);
+      });
     }
   }
 
@@ -84,6 +111,17 @@ class ContactInfoScreen extends Component {
     }
   }
 
+  loadCache() {
+    const { firstname, lastname, email, phone, carDescription } = this.props.service;
+    console.log(this.props);
+
+    this.refs.firstname.value = firstname || '';
+    this.refs.lastname.value = lastname || '';
+    this.refs.email.value = email || '';
+    this.refs.phone.value = phone || '';
+    this.refs.carDescription.value = carDescription || '';
+  }
+  
   render() {
     return (
       <div id='ContactInfoScreen'>
@@ -135,6 +173,7 @@ class ContactInfoScreen extends Component {
             <PrimaryButton
               additionalStyles={{ marginTop: '0px', marginLeft: '0px', marginRight: '0px' }}
               title='Continue'
+              disabled={this.state.isLoading}
               onClick={this.handleContinueClicked.bind(this)}
             />
           </div>
