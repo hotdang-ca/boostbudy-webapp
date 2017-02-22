@@ -7,7 +7,10 @@ const defaultState = {
   email: undefined,
   phone: undefined,
   carDescription: undefined,
-  dispatchNumber: undefined
+  dispatchNumber: undefined,
+  distanceValue: undefined,
+  orderNumber: undefined,
+  quotedPrice: undefined,
 };
 
 export const serviceRequestReducer = (state = defaultState, action) => {
@@ -39,10 +42,18 @@ export const serviceRequestReducer = (state = defaultState, action) => {
     case 'SET_DISTANCE': {
       return { ...state, distanceValue: action.distanceValue };
     }
+    case 'SET_ORDER_NUMBER': {
+      return { ...state, orderNumber: action.orderNumber };
+    }
+    case 'SET_QUOTED_PRICE': {
+      return { ...state, quotedPrice: action.quotedPrice };
+    }
 
     case 'RESTORE_CACHE': {
-      const { serviceType, location, destination, firstname,
-              lastname, email, phone, carDescription, dispatchNumber, distanceValue } = action.cache;
+      const { serviceType, location, destination, firstname, orderNumber, quotedPrice,
+              lastname, email, phone, carDescription, dispatchNumber, distanceValue }
+            = action.cache;
+
       return {
         serviceType,
         location,
@@ -53,7 +64,9 @@ export const serviceRequestReducer = (state = defaultState, action) => {
         phone,
         carDescription,
         dispatchNumber,
-        distanceValue
+        distanceValue,
+        orderNumber,
+        quotedPrice,
       };
     }
     default:

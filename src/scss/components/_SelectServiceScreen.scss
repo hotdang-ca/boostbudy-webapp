@@ -13,22 +13,28 @@
     color: $color-white;
   }
 
-  ul.service-list {
-    margin: 0px;
-    padding: 0px;
-    list-style: none;
-  }
-
-  strong {
-    font-weight: 900;
-  }
-
   .container {
+    ul.service-list {
+      margin: 0px;
+      padding: 0px;
+      list-style: none;
+    }
+
+    strong {
+      font-weight: 900;
+    }
+
     display: flex;
     align-items: center;
     flex-direction: column;
 
+    width: 100%;
+    max-width: 375px;
+
     text-align: center;
     color: $color-white;
+    li, p {
+      color: $color-primaryBlue !important;
+    }
   }
 }

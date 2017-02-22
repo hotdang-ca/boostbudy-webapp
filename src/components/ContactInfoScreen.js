@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { browserHistory } from 'react-router';
 import axios from 'axios';
 
 import PrimaryButton from './common/PrimaryButton';
@@ -91,12 +92,31 @@ class ContactInfoScreen extends Component {
           quoted_distance: `${distanceValue}`
         };
       }
-      console.log(postRequest);
 
       axios.post('https://api.boostbuddy.ca/api/v0/service/request', postRequest).then(response => {
-        console.log('response', response);
+        const { dispatch } = this.props;
+
+        if (response.data.order_number) {
+          // store the order number, and the price, and forward to the payment screen.
+          const orderNumber = response.data.order_number;
+          const quotedPrice = response.data.quoted_price;
+          dispatch(actions.setQuotedPrice(quotedPrice));
+          dispatch(actions.setOrderNumber(orderNumber));
+        }
+
+        this.setState({
+          isLoading: false,
+        });
+
+        showSnackbar('We\'ve created your order. Help will be here soon!');
+
+        browserHistory.push('/payment-details');
       }).catch(error => {
-        console.log('error', error);
+        console.log(error);
+        showSnackbar('There was a server error. Try submitting again.');
+        this.setState({
+          isLoading: false,
+        });
       });
     }
   }

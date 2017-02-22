@@ -8,6 +8,7 @@ import SelectServiceScreen from './components/SelectServiceScreen';
 import SelectLocationScreen from './components/SelectLocationScreen';
 import ConfirmMapScreen from './components/ConfirmMapScreen';
 import ContactInfoScreen from './components/ContactInfoScreen';
+import PaymentScreen from './components/PaymentScreen';
 
 const Routes = () => (
   <Router history={browserHistory}>
@@ -18,7 +19,8 @@ const Routes = () => (
       <Route path='service' component={SelectServiceScreen} />
       <Route path='location' component={SelectLocationScreen} />
       <Route path='location/map' component={ConfirmMapScreen} />
-      <Route path='/contact-info' component={ContactInfoScreen} />
+      <Route path='contact-info' component={ContactInfoScreen} />
+      <Route path='payment-details' component={PaymentScreen} />
 
       {/* This is probably the Miss screen... */}
       <Route path='*' component={Utils} />

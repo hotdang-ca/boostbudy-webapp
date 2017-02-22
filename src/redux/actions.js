@@ -67,3 +67,17 @@ export const setDistanceValue = (distanceValue) => {
     distanceValue
   };
 };
+
+export const setOrderNumber = (orderNumber) => {
+  return {
+    type: 'SET_ORDER_NUMBER',
+    orderNumber
+  };
+};
+
+export const setQuotedPrice = (quotedPrice) => {
+  return {
+    type: 'SET_QUOTED_PRICE',
+    quotedPrice
+  };
+};

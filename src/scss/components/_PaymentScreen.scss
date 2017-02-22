@@ -1,0 +1,26 @@
+#PaymentScreen {
+  font-family: Lato;
+  font-weight: 300;
+
+  margin-left: 16px;
+  margin-right: 16px;
+
+  margin-top: 64px;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  .container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    max-width: 475px;
+    width: 100%;
+  }
+
+  h1, h2, h3 {
+    font-weight: 300;
+    color: $color-white;
+  }
+}
