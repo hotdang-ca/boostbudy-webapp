@@ -2,30 +2,73 @@
   font-family: Lato;
   font-weight: 300;
 
-  margin-left: 16px;
-  margin-right: 16px;
-
-  margin-top: 64px;
-
   display: flex;
   align-items: center;
   flex-direction: column;
+
+
+  h2, h3, h4 {
+    color: $color-white;
+    text-align: center;
+  }
+  h2 {
+    font-weight: 300;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  h4 {
+    font-weight: 100;
+    font-size: 28px;
+    line-height: 10px;
+    margin-top: -6px;
+  }
 
   .container {
     display: flex;
     align-items: center;
     flex-direction: column;
 
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-
     width: $containerPreferredWidth;
     max-width: $maxWidth;
-  }
 
-  h1, h2, h3 {
-    font-weight: 300;
-    color: $color-white;
+    .stripeContainer {
+      background-color: $color-white;
+      width: 100%;
+      padding: 8px;
+      input {
+        background-color: $color-white;
+      }
+
+      button {
+        background-color: $color-primaryGreen;
+        color: $color-primaryBlue;
+
+        padding: 6px;
+
+        width: 100%;
+
+        border-radius: 6px;
+        border-width: 0px;
+
+        box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.24), 0 0 4px 0 rgba(0, 0, 0, 0.12);
+
+        &:disabled {
+          opacity: 0.4 !important;
+        }
+      }
+
+      margin-bottom: 32px;
+    }
+
+    .serviceQuote {
+      width: 100%;
+      padding: 6px;
+      background-color: rgba(0,0,0,0.25);
+    }
   }
 }
