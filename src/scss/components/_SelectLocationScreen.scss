@@ -15,7 +15,9 @@
     display: flex;
     align-items: center;
     flex-direction: column;
-    width: 100%;
+
+    width: $containerPreferredWidth;
+    max-width: $maxWidth;
 
     .geo-input-from {
       display: flex;
@@ -53,6 +55,7 @@
 
     .geosuggest-wrapper {
       margin-right: -30px;
+      width: $maxWidth;
 
       .geosuggest-input {
       }

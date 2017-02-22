@@ -19,6 +19,9 @@
     align-items: center;
     flex-direction: column;
 
+    width: $containerPreferredWidth;
+    max-width: $maxWidth;
+    
     text-align: center;
     color: $color-white;
   }

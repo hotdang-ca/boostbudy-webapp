@@ -196,15 +196,13 @@ class SelectLocationScreen extends Component {
             </div>
             : null
           }
+          <PrimaryButton
+            title='Continue'
+            onClick={this.onContinueClicked}
+            disabled={continueDisabled}
+            additionalStyles={{ marginTop: '64px' }}
+          />
         </div> {/* container */}
-
-        <PrimaryButton
-          title='Continue'
-          onClick={this.onContinueClicked}
-          disabled={continueDisabled}
-          additionalStyles={{ marginTop: '64px' }}
-        />
-
       </div>
    );
   }

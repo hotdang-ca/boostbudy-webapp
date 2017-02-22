@@ -33,7 +33,7 @@ class ConfirmMapScreen extends Component {
       if (service.location) {
         console.log('adding origin');
 
-        staticImageUrl = `https://maps.googleapis.com/maps/api/staticmap?autoscale=2&size=${document.documentElement.clientWidth}x400&maptype=roadmap&key=***REMOVED***&format=png&visual_refresh=true`;
+        staticImageUrl = `https://maps.googleapis.com/maps/api/staticmap?autoscale=2&size=${document.documentElement.clientWidth}x400&maptype=roadmap&key=***REMOVED***&format=png&visual_refresh=true&zoom=18`;
         staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.location.location.lat},${service.location.location.lng}`; // eslint-disable-line
 
         // which should pretty much always be the case
@@ -128,17 +128,19 @@ class ConfirmMapScreen extends Component {
 
     return (
       <div id="ConfirmMapScreen">
-        { this.state.distanceText
-          ?
-            <div id="distanceText">
-              <h4>This tow would add a distance of about {distanceText}</h4>
-            </div>
-          : null
-        }
+        <h2>Confirm your location</h2>
 
-        <img alt="Confirm your location" src={staticImageUrl} />
+        <div className='container'>
+          { this.state.distanceText
+            ?
+              <div id="distanceText">
+                <h4>This tow would add a distance of about {distanceText}</h4>
+              </div>
+            : null
+          }
 
-        <div style={{ marginLeft: '16px', marginRight: '16px' }}>
+          <img alt="Confirm your location" src={staticImageUrl} />
+
           <PrimaryButton
             additionalStyles={{ marginTop: '32px', marginLeft: '0px', marginRight: '0px' }}
             title={'Continue'}
