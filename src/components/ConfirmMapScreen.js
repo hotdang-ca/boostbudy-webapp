@@ -31,9 +31,7 @@ class ConfirmMapScreen extends Component {
 
     if (service) {
       if (service.location) {
-        console.log('adding origin');
-
-        staticImageUrl = `https://maps.googleapis.com/maps/api/staticmap?autoscale=2&size=${document.documentElement.clientWidth}x400&maptype=roadmap&key=***REMOVED***&format=png&visual_refresh=true&zoom=18`;
+        staticImageUrl = 'https://maps.googleapis.com/maps/api/staticmap?autoscale=2&size=600x600&maptype=roadmap&key=***REMOVED***&format=png&visual_refresh=true';
         staticImageUrl += `&markers=icon:https://service.boostbuddy.ca/img/marker.png%7Csize:mid%7Ccolor:0xff0000%7Clabel:%7C${service.location.location.lat},${service.location.location.lng}`; // eslint-disable-line
 
         // which should pretty much always be the case
@@ -63,7 +61,6 @@ class ConfirmMapScreen extends Component {
           service.destination.location.lat,
           service.destination.location.lng);
 
-        // staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.location.location.lat},${service.location.location.lng}`; // eslint-disable-line
         staticImageUrl += `&markers=size:mid%7Ccolor:0xff0000%7Clabel:%7C${service.destination.location.lat},${service.destination.location.lng}`; // eslint-disable-line
 
         const distanceService = new maps.DistanceMatrixService();
@@ -85,6 +82,12 @@ class ConfirmMapScreen extends Component {
                 const distance = directions.distance;
                 const distanceText = distance.text;
                 const distanceValue = distance.value;
+                console.log(distanceValue);
+
+                const distanceInKm = distanceValue / 1000;
+
+                // 2, 4, 5, 10, 20
+                staticImageUrl += `&zoom=${distanceInKm < 2 ? '16' : distanceInKm < 6 ? '14' : distanceInKm < 10 ? '13' : distanceInKm > 30 ? '11' : '12'}`;
                 dispatch(actions.setDistanceValue(distanceValue));
 
                 this.setState({
@@ -102,6 +105,7 @@ class ConfirmMapScreen extends Component {
           }
         });
       } else {
+        staticImageUrl += '&zoom=18';
         this.setState({
           markers,
           staticImageUrl
