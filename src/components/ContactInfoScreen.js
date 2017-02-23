@@ -30,7 +30,7 @@ class ContactInfoScreen extends Component {
   }
 
   phoneIsValid(phone) {
-    const re = /^(\(?[0-9]{3}\)?)((\s|\-){1})?[0-9]{3}((\s|\-){1})?[0-9]{4}$/;
+    const re = /^\+?1?[- ]?\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/;
     return re.test(phone);
   }
 
@@ -43,7 +43,7 @@ class ContactInfoScreen extends Component {
           showSnackbar('You\'re likely missing something. All fields must be filled out.');
     } else {
       if (!this.phoneIsValid(this.refs.phone.value)) {
-        showSnackbar('Phone number doesn\'t seem quite right.');
+        showSnackbar('Phone number doesn\'t seem quite right. ');
         this.refs.phone.focus();
         return;
       }
