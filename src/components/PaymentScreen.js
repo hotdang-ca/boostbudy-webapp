@@ -71,10 +71,18 @@ class PaymentScreen extends Component {
     card.mount('#card-element');
 
     const form = document.getElementById('payment-form');
+
+    const { message } = this.props.location.query;
+    if (message) {
+      const errorElement = document.getElementById('card-errors');
+      errorElement.textContent = message;
+    }
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const { token, error } = await stripe.createToken(card);
+
 
       if (error) {
         // Inform the user if there was an error
@@ -109,9 +117,8 @@ class PaymentScreen extends Component {
             <h3>Quoted Price:</h3>
             <h4>${quotedPrice}</h4>
           </div>
-
           <div className='stripeContainer'>
-            <form action="/charge" method="post" id="payment-form">
+            <form action={`http://dev.boostbuddy.ca:9000/api/v0/service/request/${orderNumber}/pay`} method="post" id="payment-form">
               <div className="form-row">
                 <label htmlFor="card-element">
                   Credit or debit card
@@ -124,12 +131,6 @@ class PaymentScreen extends Component {
               <button>Submit Payment</button>
             </form>
           </div>
-
-          <PrimaryButton
-            additionalStyles={{ marginTop: '0px', marginLeft: '0px', marginRight: '0px' }}
-            title='Continue'
-            onClick={this.handleContinueClicked.bind(this)}
-          />
         </div>
       </div>
     );

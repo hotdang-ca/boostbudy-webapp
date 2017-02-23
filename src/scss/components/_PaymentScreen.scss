@@ -37,6 +37,13 @@
     max-width: $maxWidth;
 
     .stripeContainer {
+
+      #card-errors {
+        color: #ff0000;
+        font-weight: 600;
+        text-align: center;
+      }
+
       background-color: $color-white;
       width: 100%;
       padding: 8px;
@@ -49,7 +56,12 @@
         color: $color-primaryBlue;
 
         padding: 6px;
+        height: 44px;
+        margin-top: 6px;
+        margin-bottom: 6px;
 
+        font-weight: bold;
+        
         width: 100%;
 
         border-radius: 6px;
