@@ -8,11 +8,10 @@ const actions = require('../redux/actions');
 
 class SelectServiceScreen extends React.Component {
 
-  handleServiceClicked(serviceType) {
-    console.log('serviceType: ', serviceType);
-
+  handleServiceClicked(serviceType, serviceDescription) {
     const { dispatch } = this.props;
     dispatch(actions.setServiceType(serviceType));
+    dispatch(actions.setServiceDesecription(serviceDescription));
 
     if (serviceType !== 'tow') {
       // get rid of destination
@@ -32,35 +31,35 @@ class SelectServiceScreen extends React.Component {
               <ServiceDescriptionItem
                 title='Jump Start'
                 description='Dead Battery? We will immediately get you running and on your way!' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'jump')}
+                onClick={this.handleServiceClicked.bind(this, 'jump', 'Dead Battery Jump')}
               />
             </li>
             <li>
               <ServiceDescriptionItem
                 title='Tire Change'
                 description='Have a flat? We will change it for you as you stay warm and enjoy the tunes!' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'tire')}
+                onClick={this.handleServiceClicked.bind(this, 'tire', 'Change Flat Tire')}
               />
             </li>
             <li>
               <ServiceDescriptionItem
                 title='Fuel Delivery'
                 description='Ran out of gas? Don’t worry we will bring you 10 Litres right away!' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'fuel')}
+                onClick={this.handleServiceClicked.bind(this, 'fuel', 'Emergency Fuel Up')}
               />
             </li>
             <li>
               <ServiceDescriptionItem
                 title='Locked Keys Inside'
                 description='Don’t stress - We will be right there to let you in!' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'lockout')}
+                onClick={this.handleServiceClicked.bind(this, 'lockout', 'Locked out of Vehicle')}
               />
             </li>
             <li>
               <ServiceDescriptionItem
                 title='Towing'
                 description='It’s quick and easy, we will immediately move your vehicle to where you need it.' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'tow')}
+                onClick={this.handleServiceClicked.bind(this, 'tow', 'Tow')}
               />
             </li>
           </ul>

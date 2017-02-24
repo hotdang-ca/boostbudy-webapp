@@ -12,6 +12,13 @@ export const setServiceType = (serviceType) => { // eslint-disable-line
   };
 };
 
+export const setServiceDesecription = (serviceDescription) => { // eslint-disable-line
+  return {
+    type: 'SET_SERVICE_DESCRIPTION',
+    serviceDescription
+  };
+};
+
 export const setLocation = (location) => {// eslint-disable-line
   return {
     type: 'SET_LOCATION',

@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import Geosuggest from 'react-geosuggest';
-import axios from 'axios';
 import { browserHistory } from 'react-router';
 
 import PrimaryButton from './common/PrimaryButton';

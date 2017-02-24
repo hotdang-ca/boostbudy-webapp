@@ -37,6 +37,24 @@
     max-width: $maxWidth;
 
     .stripeContainer {
+      background-color: $color-white;
+      width: 100%;
+      padding: 8px;
+      position: relative;
+
+      .form-row {
+        line-height: 36px;
+        padding: 8px;
+      }
+
+      span.powered-by-stripe {
+        background-image: url('/img/powered_by_stripe.png');
+        width: 119px;
+        height: 26px;
+        position: absolute;
+        top: 6px;
+        right: 6px;
+      }
 
       #card-errors {
         color: #ff0000;
@@ -44,9 +62,6 @@
         text-align: center;
       }
 
-      background-color: $color-white;
-      width: 100%;
-      padding: 8px;
       input {
         background-color: $color-white;
       }
@@ -61,7 +76,7 @@
         margin-bottom: 6px;
 
         font-weight: bold;
-        
+
         width: 100%;
 
         border-radius: 6px;

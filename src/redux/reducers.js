@@ -1,5 +1,6 @@
 const defaultState = {
   serviceType: undefined,
+  serviceDescription: undefined,
   location: {},
   destination: {},
   firstname: undefined,
@@ -17,6 +18,9 @@ export const serviceRequestReducer = (state = defaultState, action) => {
   switch (action.type) {
     case 'SET_SERVICE_TYPE': {
       return { ...state, serviceType: action.serviceType };
+    }
+    case 'SET_SERVICE_DESCRIPTION': {
+      return { ...state, serviceDescription: action.serviceDescription };
     }
     case 'SET_LOCATION': {
       return { ...state, location: action.location };
@@ -50,12 +54,14 @@ export const serviceRequestReducer = (state = defaultState, action) => {
     }
 
     case 'RESTORE_CACHE': {
-      const { serviceType, location, destination, firstname, orderNumber, quotedPrice,
-              lastname, email, phone, carDescription, dispatchNumber, distanceValue }
+      const { serviceType, serviceDescription, location, destination, firstname,
+              orderNumber, quotedPrice, lastname, email, phone, carDescription,
+              dispatchNumber, distanceValue }
             = action.cache;
 
       return {
         serviceType,
+        serviceDescription,
         location,
         destination,
         firstname,

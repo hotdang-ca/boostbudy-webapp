@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
 import cookie from 'react-cookie';
 
 const { connect } = require('react-redux');
 
-const actions = require('../redux/actions');
+// const actions = require('../redux/actions');
 
 class StatusScreen extends Component {
 

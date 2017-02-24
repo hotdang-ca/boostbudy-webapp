@@ -1,17 +1,18 @@
 import React, { Component } from 'react';
-import { browserHistory } from 'react-router';
-import axios from 'axios';
 
-import PrimaryButton from './common/PrimaryButton';
-
-const { showSnackbar } = require('../utils/Utils');
 const { connect } = require('react-redux');
-const actions = require('../redux/actions');
 
 class PaymentScreen extends Component {
 
   constructor(props) {
     super(props);
+
+    this.state = {
+      serviceType: undefined,
+      serviceDescription: undefined,
+      quotedPrice: 0,
+      orderNumber: undefined,
+    };
 
     this.loadCache = this.loadCache.bind(this);
     this.renderStripeComponents = this.renderStripeComponents.bind(this);
@@ -25,9 +26,28 @@ class PaymentScreen extends Component {
     }, 500);
   }
 
-  handleContinueClicked(e) {
-    // send charge info to server for stripe processing
+  loadCache() {
+    let { quotedPrice, orderNumber, serviceType, serviceDescription } = this.props.service;
 
+    if (!quotedPrice || !orderNumber || !serviceType || !serviceDescription) {
+      // there was some sort of error getting this from the session storage
+      // such as, the first card charge attempt failed.
+      const { location } = this.props;
+      console.log(location);
+      quotedPrice = location.query.quotedPrice;
+      orderNumber = location.query.orderNumber;
+      serviceDescription = location.query.serviceDescription;
+      serviceType = location.query.serviceType;
+    } else {
+      // the data is missing!!
+    }
+
+    this.setState({
+      quotedPrice,
+      orderNumber,
+      serviceType,
+      serviceDescription
+    });
   }
 
   renderStripeComponents() {
@@ -95,13 +115,8 @@ class PaymentScreen extends Component {
     });
   }
 
-  loadCache() {
-    const { quotedPrice, orderNumber } = this.props.service;
-    console.log(quotedPrice, orderNumber);
-  }
-
   render() {
-    const { quotedPrice, orderNumber } = this.props.service;
+    const { quotedPrice, orderNumber, serviceType, serviceDescription } = this.state;
 
     return (
       <div id='PaymentScreen'>
@@ -109,7 +124,7 @@ class PaymentScreen extends Component {
         <div className='container'>
           <div className='serviceQuote'>
             <h3>Service Type:</h3>
-            <h4>...service-type...</h4>
+            <h4>{serviceDescription || serviceType}</h4>
 
             <h3>Dispatch Number:</h3>
             <h4>{orderNumber}</h4>
@@ -117,11 +132,13 @@ class PaymentScreen extends Component {
             <h3>Quoted Price:</h3>
             <h4>${quotedPrice}</h4>
           </div>
+
           <div className='stripeContainer'>
+            <a href="https://stripe.com/" target="_blank"><span className="powered-by-stripe" /></a>
             <form action={`https://api.boostbuddy.ca/api/v0/service/request/${orderNumber}/pay`} method="post" id="payment-form">
               <div className="form-row">
                 <label htmlFor="card-element">
-                  Credit or debit card
+                  Visa/MasterCard/Amex Credit or Debit card
                 </label>
 
                 <div id="card-element" />

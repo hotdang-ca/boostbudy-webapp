@@ -23,7 +23,7 @@ const Routes = () => (
       <Route path='contact-info' component={ContactInfoScreen} />
       <Route path='payment-details' component={PaymentScreen} />
       <Route path='status' component={StatusScreen} />
-      
+
       {/* This is probably the Miss screen... */}
       <Route path='*' component={Utils} />
     </Route>
