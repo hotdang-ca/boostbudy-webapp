@@ -138,7 +138,7 @@ class PaymentScreen extends Component {
             <form action={`https://api.boostbuddy.ca/api/v0/service/request/${orderNumber}/pay`} method="post" id="payment-form">
               <div className="form-row">
                 <label htmlFor="card-element">
-                  Visa/MasterCard/Amex Credit or Debit card
+                  Credit or Debit card
                 </label>
 
                 <div id="card-element" />

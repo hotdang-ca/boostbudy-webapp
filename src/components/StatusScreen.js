@@ -28,7 +28,6 @@ class StatusScreen extends Component {
   loadOrderCookie() {
     const order = cookie.load('boostbuddy-order');
     if (!order) {
-      console.log('no order number');
       this.setState({
         orderStatus: {
           statusText: 'No order number found.',
@@ -42,6 +41,7 @@ class StatusScreen extends Component {
 
     const determineOrderStatus = () => {
       // TODO: axios status get text.
+
       this.setState({
         orderStatus: {
           statusText: 'On the way!',
@@ -62,7 +62,6 @@ class StatusScreen extends Component {
         <h2>Status</h2>
         <div className='container'>
           <p>{orderStatus.statusText}</p>
-          <p>{orderStatus.orderNumber}</p>
         </div>
       </div>
     );
