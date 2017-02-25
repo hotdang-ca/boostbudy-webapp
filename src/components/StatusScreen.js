@@ -35,7 +35,7 @@ class StatusScreen extends Component {
 
     const determineOrderStatus = () => {
       // TODO: axios status get text.
-      axios.get(`http://localhost:9000/api/v0/service/request/${order}/status`).then(response => {
+      axios.get(`https://api.boostbuddy.ca/api/v0/service/request/${order}/status`).then(response => {
         console.log(response);
         this.setState({
           orderStatus: response.data
