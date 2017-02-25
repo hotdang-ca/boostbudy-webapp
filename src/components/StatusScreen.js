@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-// import axios from 'axios';
+import axios from 'axios';
 import cookie from 'react-cookie';
 
 const { connect } = require('react-redux');
@@ -12,10 +12,7 @@ class StatusScreen extends Component {
     super(props);
 
     this.state = {
-      orderStatus: {
-        orderStatus: undefined,
-        orderNumber: undefined,
-      }
+      orderStatus: {}
     };
 
     this.loadOrderCookie = this.loadOrderCookie.bind(this);
@@ -28,12 +25,8 @@ class StatusScreen extends Component {
   loadOrderCookie() {
     const order = cookie.load('boostbuddy-order');
     if (!order) {
-      console.log('no order number');
       this.setState({
-        orderStatus: {
-          statusText: 'No order number found.',
-          orderNumber: undefined,
-        }
+        orderStatus: {}
       });
 
       return;
@@ -42,11 +35,11 @@ class StatusScreen extends Component {
 
     const determineOrderStatus = () => {
       // TODO: axios status get text.
-      this.setState({
-        orderStatus: {
-          statusText: 'On the way!',
-          orderNumber: order,
-        }
+      axios.get(`http://localhost:9000/api/v0/service/request/${order}/status`).then(response => {
+        console.log(response);
+        this.setState({
+          orderStatus: response.data
+        });
       });
     };
 
@@ -59,10 +52,18 @@ class StatusScreen extends Component {
 
     return (
       <div id='StatusScreen'>
-        <h2>Status</h2>
+        <h2>Your order is complete! Your Booster is on the way</h2>
         <div className='container'>
-          <p>{orderStatus.statusText}</p>
-          <p>{orderStatus.orderNumber}</p>
+          <div className='time-estimate'>
+            <span className='time'>45-65</span>
+            <span className='mins'>mins</span>
+          </div>
+
+          <div className='extra-text'>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. In faucibus luctus imperdiet.
+            </p>
+          </div>
         </div>
       </div>
     );
