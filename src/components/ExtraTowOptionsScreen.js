@@ -29,7 +29,21 @@ class ExtraTowOptionsScreen extends Component {
   }
 
   componentDidMount() {
+    setTimeout(() => {
+      const { service } = this.props;
+      const { needsWinch, needsFlatbed } = service;
+      const { winch, flatbed } = this.refs;
 
+      winch.checked = needsWinch;
+      flatbed.checked = needsFlatbed;
+
+      this.setState({
+        needsWinch,
+        needsFlatbed,
+        flatbedPrompt: `${needsFlatbed ? ' ✓ ' : ''} ${DEFAULT_FLATBED_PROMPT}`,
+        winchPrompt: `${needsWinch ? ' ✓ ' : ''} ${DEFAULT_WINCH_PROMPT}`
+      });
+    }, 500);
   }
 
   onContinueClicked() {
@@ -54,7 +68,7 @@ class ExtraTowOptionsScreen extends Component {
     const flatbedPrompt = `${needsFlatbed ? ' ✓ ' : ''} ${DEFAULT_FLATBED_PROMPT}`;
     const { dispatch } = this.props;
     dispatch(actions.setNeedsFlatbed(needsFlatbed));
-    
+
     this.setState({
       needsFlatbed,
       flatbedPrompt

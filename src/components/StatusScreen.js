@@ -5,6 +5,7 @@ import cookie from 'react-cookie';
 const { connect } = require('react-redux');
 
 // const actions = require('../redux/actions');
+const APROX = 15;
 
 class StatusScreen extends Component {
 
@@ -35,7 +36,7 @@ class StatusScreen extends Component {
 
     const determineOrderStatus = () => {
       // TODO: axios status get text.
-      axios.get(`http://dev.boostbuddy.ca:9000/api/v0/service/request/${order}/status`).then(response => {
+      axios.get(`http://dev.boostbuddy.ca:8000/api/v0/service/request/${order}/status`).then(response => {
         console.log(response);
         this.setState({
           orderStatus: response.data
@@ -55,8 +56,8 @@ class StatusScreen extends Component {
         <h2>Your order is complete! Your Booster is on the way</h2>
         <div className='container'>
           <div className='time-estimate'>
-            <span className='time'>{orderStatus.eta}</span>
-            <span className='mins'>mins</span>
+            <span className='time'>{ orderStatus.eta - APROX }-{orderStatus.eta + APROX}</span>
+            <span className='mins'></span>
           </div>
 
           <div className='extra-text'>

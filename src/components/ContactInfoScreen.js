@@ -95,7 +95,7 @@ class ContactInfoScreen extends Component {
         };
       }
 
-      axios.post('https://api.boostbuddy.ca/api/v0/service/request', postRequest).then(response => {
+      axios.post('http://dev.boostbuddy.ca:8000/api/v0/service/request', postRequest).then(response => {
         const { dispatch } = this.props;
 
         if (response.data.order_number) {
