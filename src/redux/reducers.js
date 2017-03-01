@@ -12,6 +12,8 @@ const defaultState = {
   distanceValue: undefined,
   orderNumber: undefined,
   quotedPrice: undefined,
+  needsFlatbed: false,
+  needsWinch: false,
 };
 
 export const serviceRequestReducer = (state = defaultState, action) => {
@@ -52,11 +54,17 @@ export const serviceRequestReducer = (state = defaultState, action) => {
     case 'SET_QUOTED_PRICE': {
       return { ...state, quotedPrice: action.quotedPrice };
     }
+    case 'SET_NEEDS_WINCH': {
+      return { ...state, needsWinch: action.needsWinch };
+    }
+    case 'SET_NEEDS_FLATBED': {
+      return { ...state, needsFlatbed: action.needsFlatbed };
+    }
 
     case 'RESTORE_CACHE': {
       const { serviceType, serviceDescription, location, destination, firstname,
               orderNumber, quotedPrice, lastname, email, phone, carDescription,
-              dispatchNumber, distanceValue }
+              dispatchNumber, distanceValue, needsWinch, needsFlatbed }
             = action.cache;
 
       return {
@@ -73,6 +81,8 @@ export const serviceRequestReducer = (state = defaultState, action) => {
         distanceValue,
         orderNumber,
         quotedPrice,
+        needsWinch,
+        needsFlatbed,
       };
     }
     default:

@@ -5,6 +5,8 @@ import App from './App';
 import Utils from './components/Utils';
 import WelcomeScreen from './components/WelcomeScreen';
 import SelectServiceScreen from './components/SelectServiceScreen';
+import ExtraTowOptionsScreen from './components/ExtraTowOptionsScreen';
+
 import SelectLocationScreen from './components/SelectLocationScreen';
 import ConfirmMapScreen from './components/ConfirmMapScreen';
 import ContactInfoScreen from './components/ContactInfoScreen';
@@ -18,6 +20,7 @@ const Routes = () => (
       <IndexRoute component={WelcomeScreen} />
 
       <Route path='service' component={SelectServiceScreen} />
+      <Route path='tow-options' component={ExtraTowOptionsScreen} />
       <Route path='location' component={SelectLocationScreen} />
       <Route path='location/map' component={ConfirmMapScreen} />
       <Route path='contact-info' component={ContactInfoScreen} />

@@ -16,9 +16,10 @@ class SelectServiceScreen extends React.Component {
     if (serviceType !== 'tow') {
       // get rid of destination
       dispatch(actions.setDestination(undefined));
+      browserHistory.push('/location');
+    } else {
+      browserHistory.push('/tow-options');
     }
-
-    browserHistory.push('/location');
   }
 
   render() {

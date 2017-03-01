@@ -63,7 +63,7 @@ class ContactInfoScreen extends Component {
       // still here? You're probably valid
       console.log('All fields are valid!');
 
-      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination, distanceValue } = this.props.service;
+      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination, distanceValue, needsWinch, needsFlatbed } = this.props.service;
       this.setState({
         isLoading: true
       });
@@ -73,6 +73,8 @@ class ContactInfoScreen extends Component {
         lastname,
         email,
         phone,
+        needs_winch: needsWinch,
+        needs_flatbed: needsFlatbed,
         car_description: carDescription,
         service_type: serviceType,
         origin: {

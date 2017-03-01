@@ -147,7 +147,7 @@ class ConfirmMapScreen extends Component {
 
           <PrimaryButton
             additionalStyles={{ marginTop: '32px', marginLeft: '0px', marginRight: '0px' }}
-            title={'Continue'}
+            title={'Confirm'}
             onClick={this.handleContinueClicked.bind(this)}
           />
         </div>

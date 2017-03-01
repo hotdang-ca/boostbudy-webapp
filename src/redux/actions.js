@@ -88,3 +88,17 @@ export const setQuotedPrice = (quotedPrice) => {
     quotedPrice
   };
 };
+
+export const setNeedsWinch = (needsWinch) => {
+  return {
+    type: 'SET_NEEDS_WINCH',
+    needsWinch
+  };
+};
+
+export const setNeedsFlatbed = (needsFlatbed) => {
+  return {
+    type: 'SET_NEEDS_FLATBED',
+    needsFlatbed
+  };
+};

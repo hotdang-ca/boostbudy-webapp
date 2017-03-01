@@ -76,6 +76,7 @@ class SelectLocationScreen extends Component {
           if (results[0]) {
             const nearestAddress = results[0].formatted_address;
             this.refs.locationSuggestion.update(nearestAddress);
+            this.handleSuggestSelect();
           } else {
             console.log('no results[0]');
           }
@@ -93,6 +94,8 @@ class SelectLocationScreen extends Component {
   handleSuggestSelect(suggest) {
     const { dispatch, service } = this.props;
     dispatch(actions.setLocation(suggest));
+
+    console.log(service.serviceType);
 
     if (service.serviceType === 'tow') {
       this.setState({

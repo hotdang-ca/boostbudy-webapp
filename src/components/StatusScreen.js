@@ -35,7 +35,7 @@ class StatusScreen extends Component {
 
     const determineOrderStatus = () => {
       // TODO: axios status get text.
-      axios.get(`https://api.boostbuddy.ca/api/v0/service/request/${order}/status`).then(response => {
+      axios.get(`http://dev.boostbuddy.ca:9000/api/v0/service/request/${order}/status`).then(response => {
         console.log(response);
         this.setState({
           orderStatus: response.data
@@ -55,14 +55,15 @@ class StatusScreen extends Component {
         <h2>Your order is complete! Your Booster is on the way</h2>
         <div className='container'>
           <div className='time-estimate'>
-            <span className='time'>45-65</span>
+            <span className='time'>{orderStatus.eta}</span>
             <span className='mins'>mins</span>
           </div>
 
           <div className='extra-text'>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. In faucibus luctus imperdiet.
+            <p style={{ fontWeight: '600', fontSize: '14px' }}>
+              Your Service Status
             </p>
+            <h2 style={{ marginTop: '-18px', fontSize: '24px' }}>{orderStatus.status}</h2>
           </div>
         </div>
       </div>
