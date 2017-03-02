@@ -57,7 +57,7 @@ class StatusScreen extends Component {
         <div className='container'>
           <div className='time-estimate'>
             <span className='time'>{ orderStatus.eta - APROX }-{orderStatus.eta + APROX}</span>
-            <span className='mins'></span>
+            <span className='mins'>minutes</span>
           </div>
 
           <div className='extra-text'>
@@ -66,6 +66,7 @@ class StatusScreen extends Component {
             </p>
             <h2 style={{ marginTop: '-18px', fontSize: '24px' }}>{orderStatus.status}</h2>
           </div>
+          {/* TODO: cancel buttons... and then if it's complete, review button. */}
         </div>
       </div>
     );
