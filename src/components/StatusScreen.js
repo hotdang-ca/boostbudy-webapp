@@ -56,7 +56,9 @@ class StatusScreen extends Component {
         <h2>Your order is complete! Your Booster is on the way</h2>
         <div className='container'>
           <div className='time-estimate'>
-            <span className='time'>{ orderStatus.eta - APROX }-{orderStatus.eta + APROX}</span>
+            <span className='time'>
+              { parseInt(orderStatus.eta, 10) - APROX }-{ parseInt(orderStatus.eta, 10) + APROX}
+            </span>
             <span className='mins'>minutes</span>
           </div>
 
