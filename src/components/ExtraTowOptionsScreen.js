@@ -7,8 +7,8 @@ import PrimaryButton from './common/PrimaryButton';
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
-const DEFAULT_WINCH_PROMPT = 'You\'re stuck, or need to be pulled.';
-const DEFAULT_FLATBED_PROMPT = 'Your vehicle has AWD, or needs a flatbed/dolly.';
+const DEFAULT_WINCH_PROMPT = 'Click here if you are stuck in snow, mud, grass, sand or water';
+const DEFAULT_FLATBED_PROMPT = 'Click here if you have a 4WD or AWD Vehicle';
 
 class ExtraTowOptionsScreen extends Component {
   constructor(props) {
@@ -83,34 +83,31 @@ class ExtraTowOptionsScreen extends Component {
           <h2>Other Tow Requirements</h2>
 
           <label htmlFor='winch'>
-            <h3>
               <input
                 type='checkbox'
                 ref='winch'
                 id='winch'
                 onChange={this.handleToggleWinch.bind(this)}
               />
-              <div className='check'>{this.state.winchPrompt}</div>
-            </h3>
+              <div className='check'><h3>{this.state.winchPrompt}</h3></div>
           </label>
 
           <label htmlFor='flatbed'>
-            <h3>
               <input
                 type='checkbox'
                 ref='flatbed'
                 id='flatbed'
                 onChange={this.handleToggleFlatbed.bind(this)}
               />
-              <div className='check'>{this.state.flatbedPrompt}</div>
-            </h3>
+              <div className='check'><h3>{this.state.flatbedPrompt}</h3></div>
           </label>
 
           <PrimaryButton
             title='Continue'
             onClick={this.onContinueClicked}
-            additionalStyles={{ marginTop: '64px' }}
+            additionalStyles={{ marginTop: '64px', margin: '0 auto' }}
           />
+
         </div> {/* container */}
       </div>
    );

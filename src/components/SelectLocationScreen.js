@@ -53,7 +53,7 @@ class SelectLocationScreen extends Component {
 
     if ('geolocation' in navigator) { // eslint-disable-line
       this.setState({
-        locationPossible: true
+        locationPossible: false // turn true to enable our location detection
       });
     } else {
       this.setState({

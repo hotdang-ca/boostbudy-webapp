@@ -5,6 +5,12 @@
 
   h1, h2, h3 {
     font-weight: 300;
+    text-align: center;
+  }
+
+  label {
+    display: table;
+    margin-bottom: 16px;
   }
 
   input[type="checkbox"] {
@@ -14,12 +20,18 @@
   }
 
   div.check {
+    display: table-cell;
+    vertical-align: middle;
+
     cursor: pointer;
     background: $color-primaryBlue;
     opacity: 0.75;
-    width: 400px;
+
+    margin: 0 auto;
+
+    padding: 6px;
+
     height: 100px;
-    line-height: 100px;
     color: white;
     text-align: center;
   }
@@ -40,7 +52,6 @@
   .container {
     width: $containerPreferredWidth;
     max-width: $maxWidth;
-
 
     img {
       width: 100%;
