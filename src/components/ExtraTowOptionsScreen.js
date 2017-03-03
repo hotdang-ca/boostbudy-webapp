@@ -7,6 +7,8 @@ import PrimaryButton from './common/PrimaryButton';
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
+const { scrollUp } = require('../utils/Utils');
+
 const DEFAULT_WINCH_PROMPT = 'Click here if you are stuck in snow, mud, grass, sand or water';
 const DEFAULT_FLATBED_PROMPT = 'Click here if you have a 4WD or AWD Vehicle';
 
@@ -26,6 +28,7 @@ class ExtraTowOptionsScreen extends Component {
 
   componentWillMount() {
     console.log('willMount');
+    scrollUp();
   }
 
   componentDidMount() {

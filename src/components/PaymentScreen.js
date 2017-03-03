@@ -2,6 +2,8 @@ import React, { Component } from 'react';
 
 const { connect } = require('react-redux');
 
+const { scrollUp } = require('../utils/Utils');
+
 class PaymentScreen extends Component {
 
   constructor(props) {
@@ -20,6 +22,7 @@ class PaymentScreen extends Component {
 
   componentDidMount() {
     this.loadCache();
+    scrollUp();
 
     setTimeout(() => {
       this.renderStripeComponents();

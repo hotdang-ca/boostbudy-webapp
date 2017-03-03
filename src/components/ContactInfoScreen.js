@@ -8,6 +8,8 @@ const { showSnackbar } = require('../utils/Utils');
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
+const { scrollUp } = require('../utils/Utils');
+
 class ContactInfoScreen extends Component {
 
   constructor(props) {
@@ -22,6 +24,7 @@ class ContactInfoScreen extends Component {
 
   componentDidMount() {
     this.loadCache();
+    scrollUp();
   }
 
   emailIsValid(email) {

@@ -4,11 +4,17 @@ import { browserHistory } from 'react-router';
 import PrimaryButton from './common/PrimaryButton';
 import PulseArrow from './common/PulseArrow';
 
+const { scrollUp } = require('../utils/Utils');
+
 class WelcomeScreen extends Component {
   constructor(props) {
     super(props);
 
     this.handleGetHelpClicked = this.handleGetHelpClicked.bind(this);
+  }
+
+  componentWillMount() {
+    scrollUp();
   }
 
   handleGetHelpClicked(clickEvent) {

@@ -6,8 +6,14 @@ import ServiceDescriptionItem from './common/ServiceDescriptionItem';
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
+const { scrollUp } = require('../utils/Utils');
+
 class SelectServiceScreen extends React.Component {
 
+  componentWillMount() {
+    scrollUp();
+  }
+  
   handleServiceClicked(serviceType, serviceDescription) {
     const { dispatch } = this.props;
     dispatch(actions.setServiceType(serviceType));
@@ -17,7 +23,7 @@ class SelectServiceScreen extends React.Component {
 
     if (serviceType !== 'tow') {
       // get rid of destination
-      dispatch(actions.setDestination(undefined));      
+      dispatch(actions.setDestination(undefined));
       browserHistory.push('/location');
     } else {
       browserHistory.push('/tow-options');

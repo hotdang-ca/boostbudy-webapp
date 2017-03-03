@@ -4,6 +4,8 @@ import cookie from 'react-cookie';
 
 const { connect } = require('react-redux');
 
+const { scrollUp } = require('../utils/Utils');
+
 // const actions = require('../redux/actions');
 const APROX = 15;
 
@@ -21,6 +23,7 @@ class StatusScreen extends Component {
 
   componentDidMount() {
     this.loadOrderCookie();
+    scrollUp();
   }
 
   loadOrderCookie() {
@@ -58,12 +61,12 @@ class StatusScreen extends Component {
           <div className='time-estimate'>
             <span className='time'>
               {
-                orderStatus.status === 'Completed'
+                parseInt(orderStatus.status_code, 10) === 5
                 ? 'DONE'
                 : `${parseInt(orderStatus.eta, 10) - APROX}-${parseInt(orderStatus.eta, 10) + APROX}`
               }
             </span>
-            <span className='mins'>{orderStatus.status === 'Completed' ? '' : 'minutes'}</span>
+            <span className='mins'>{parseInt(orderStatus.status_code,10) === 5 ? '' : 'minutes'}</span>
           </div>
 
           <div className='extra-text'>
@@ -73,7 +76,7 @@ class StatusScreen extends Component {
             <h2 style={{ marginTop: '-18px', fontSize: '24px' }}>{orderStatus.status}</h2>
           </div>
           {/* TODO: cancel buttons... and then if it's complete, review button. */}
-          
+
         </div>
       </div>
     );

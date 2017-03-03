@@ -7,6 +7,8 @@ import PrimaryButton from './common/PrimaryButton';
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
+const { scrollUp } = require('../utils/Utils');
+
 class SelectLocationScreen extends Component {
   constructor(props) {
     super(props);
@@ -26,6 +28,7 @@ class SelectLocationScreen extends Component {
 
   componentWillMount() {
     console.log('willMount');
+    scrollUp();
   }
 
   componentDidMount() {

@@ -11,3 +11,7 @@ export const showSnackbar = (snackbarText) => {
         snackbarWrapper.className = snackbarWrapper.className.replace('show', '');
     }, SNACKBAR_TIMEOUT);
 };
+
+export const scrollUp = () => {
+  scroll(0, 0); // eslint-disable-line
+};

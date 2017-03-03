@@ -7,7 +7,7 @@ import PrimaryButton from './common/PrimaryButton';
 const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
-// const { showSnackbar } = require('../utils/Utils');
+const { scrollUp } = require('../utils/Utils');
 
 class ConfirmMapScreen extends Component {
   constructor(props) {
@@ -25,6 +25,8 @@ class ConfirmMapScreen extends Component {
   componentWillMount() {
     const { service, dispatch } = this.props;
     const { maps } = window.google;
+
+    scrollUp();
 
     const markers = [];
     let staticImageUrl;
