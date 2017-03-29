@@ -148,6 +148,9 @@ class PaymentScreen extends Component {
 
                 <div id="card-errors" />
               </div>
+              <div style={{ textAlign: 'center' }}>
+                <strong>You will only be charged once service is provided.</strong>
+              </div>
               <button>Submit Payment</button>
             </form>
           </div>

@@ -63,7 +63,7 @@ class StatusScreen extends Component {
               {
                 parseInt(orderStatus.status_code, 10) === 5
                 ? 'DONE'
-                : `${parseInt(orderStatus.eta, 10) - APROX}-${parseInt(orderStatus.eta, 10) + APROX}`
+                : `${ Math.min( (parseInt(orderStatus.eta, 10) - APROX), 0) }-${parseInt(orderStatus.eta, 10) + APROX}`
               }
             </span>
             <span className='mins'>{parseInt(orderStatus.status_code,10) === 5 ? '' : 'minutes'}</span>

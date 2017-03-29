@@ -13,7 +13,7 @@ class SelectServiceScreen extends React.Component {
   componentWillMount() {
     scrollUp();
   }
-  
+
   handleServiceClicked(serviceType, serviceDescription) {
     const { dispatch } = this.props;
     dispatch(actions.setServiceType(serviceType));
@@ -40,7 +40,7 @@ class SelectServiceScreen extends React.Component {
               <ServiceDescriptionItem
                 title='Jump Start'
                 description='Dead Battery? We will immediately get you running and on your way!' // eslint-disable-line
-                onClick={this.handleServiceClicked.bind(this, 'jump', 'Dead Battery Jump')}
+                onClick={this.handleServiceClicked.bind(this, 'jump', 'Dead Battery Boost')}
               />
             </li>
             <li>

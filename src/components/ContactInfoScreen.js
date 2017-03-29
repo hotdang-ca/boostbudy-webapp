@@ -52,7 +52,7 @@ class ContactInfoScreen extends Component {
       }
 
       if (!this.emailIsValid(this.refs.email.value)) {
-        showSnackbar('Email address does\'nt seem quite right.');
+        showSnackbar('Email address doesn\'t seem quite right.');
         this.refs.email.focus();
         return;
       }
