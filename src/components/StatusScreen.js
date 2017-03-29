@@ -61,7 +61,7 @@ class StatusScreen extends Component {
     if (statusCode === 5) {
       statusText = 'DONE';
     } else if (statusCode === 6) {
-      statusText = 'GOA';
+      statusText = '0';
     } else {
       statusText = `${Math.max((parseInt(orderStatus.eta, 10) - APROX), 0)}-${parseInt(orderStatus.eta, 10) + APROX}`;
     }
