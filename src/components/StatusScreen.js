@@ -19,6 +19,7 @@ class StatusScreen extends Component {
     };
 
     this.loadOrderCookie = this.loadOrderCookie.bind(this);
+    this.renderTimeDisplay = this.renderTimeDisplay.bind(this);
   }
 
   componentDidMount() {
@@ -51,6 +52,23 @@ class StatusScreen extends Component {
     setInterval(determineOrderStatus, 15 * 1000);
   }
 
+  renderTimeDisplay() {
+    const { orderStatus } = this.state;
+    const statusCode = parseInt(orderStatus.status_code, 10);
+
+    let statusText = '';
+
+    if (statusCode === 5) {
+      statusText = 'DONE';
+    } else if (statusCode === 6) {
+      statusText = 'GOA';
+    } else {
+      statusText = `${Math.max((parseInt(orderStatus.eta, 10) - APROX), 0)}-${parseInt(orderStatus.eta, 10) + APROX}`;
+    }
+
+    return statusText;
+  }
+
   render() {
     const { orderStatus } = this.state;
 
@@ -60,15 +78,10 @@ class StatusScreen extends Component {
         <div className='container'>
           <div className='time-estimate'>
             <span className='time'>
-              {
-                parseInt(orderStatus.status_code, 10) === 5
-                ? 'DONE'
-                : `${ Math.max((parseInt(orderStatus.eta, 10) - APROX), 0) }-${parseInt(orderStatus.eta, 10) + APROX}`
-              }
+              { this.renderTimeDisplay() }
             </span>
             <span className='mins'>{parseInt(orderStatus.status_code,10) === 5 ? '' : 'minutes'}</span>
           </div>
-
           <div className='extra-text'>
             <p style={{ fontWeight: '600', fontSize: '14px' }}>
               Your Service Status
