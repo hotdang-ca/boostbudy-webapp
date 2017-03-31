@@ -4,7 +4,7 @@
 
 .infinite-pulse {
   animation-name: pulse;
-  animation-duration: 2s;
+  animation-duration: 0.8s;
   animation-iteration-count: infinite;
 }
 
@@ -26,6 +26,7 @@
     flex-direction: column;
     align-items: center;
     width: 100vw;
+    margin-bottom: 64px;
   }
 }
 

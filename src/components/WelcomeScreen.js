@@ -36,10 +36,57 @@ class WelcomeScreen extends Component {
           />
         </div>
 
+        {/* TODO: this'll have to change... */}
         <div className='flush-bottom'>
           <div className='flush-bottom-content'>
             <h3 className='how-it-works'>How It Works</h3>
             <PulseArrow />
+          </div>
+        </div>
+
+        <div className="sectionTwo">
+          <div className="number">1</div>
+          <div className="sectionTwoText">
+            Select the service
+          </div>
+
+          <div className="number">2</div>
+          <div className="sectionTwoText">
+            Input your location
+          </div>
+
+          <div className="number">3</div>
+          <div className="sectionTwoText">
+            We send immediate assistance
+          </div>
+        </div>
+
+        <div className="sectionThree">
+          <h2>The services we provide</h2>
+
+          <img src="/img/icons/battery-icon.png" />
+          <h3>Vehicle Boost</h3>
+
+          <img src="/img/icons/tow-icon.png" />
+          <h3>Towing</h3>
+
+          <img src="/img/icons/tire-icon.png" />
+          <h3>Tire Change</h3>
+
+          <img src="/img/icons/lockout-icon.png" />
+          <h3>Vehicle Lockout</h3>
+
+          <img src="/img/icons/fuel-icon.png" />
+          <h3>Fuel Delivery</h3>
+
+          <div className="container">
+            <PrimaryButton
+              title='Get Help Now'
+              additionalStyles={{
+                marginTop: '64px'
+              }}
+              onClick={this.handleGetHelpClicked}
+            />
           </div>
         </div>
       </div>

@@ -21,8 +21,56 @@
 
     width: $containerPreferredWidth;
     max-width: $maxWidth;
-    
+
     text-align: center;
     color: $color-white;
+  }
+
+  .sectionTwo {
+    height: 600px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-around;
+
+    width: 100%;
+    text-align: center;
+    background-color: $color-silver;
+    color: $color-darkText;
+
+    .number {
+      font-size: 54px;
+      color: #999999;
+      border: 8px solid #999999;
+      height: 68px;
+      border-radius: 68px;
+      width: 68px;
+      font-weight: 900;
+    }
+
+    .sectionTwoText {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: -64px;
+    }
+  }
+
+  .sectionThree {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    width: 100%;
+    text-align: center;
+    background-color: $color-primaryBlue;
+
+    color: $color-white;
+
+    padding-bottom: 64px;
+    
+    h3 {
+      font-weight: 900;
+    }
+
   }
 }
