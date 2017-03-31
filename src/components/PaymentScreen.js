@@ -133,7 +133,7 @@ class PaymentScreen extends Component {
             <h4>{orderNumber}</h4>
 
             <h3>Quoted Price:</h3>
-            <h4>${quotedPrice}</h4>
+            <h4>${ parseFloat(Math.round(quotedPrice * 100) / 100).toFixed(2) }</h4>
           </div>
 
           <div className='stripeContainer'>
