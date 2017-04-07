@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
 import Geosuggest from 'react-geosuggest';
+import Map, { Marker } from 'google-maps-react';
+
 import { browserHistory } from 'react-router';
 
 import PrimaryButton from './common/PrimaryButton';
@@ -8,6 +10,9 @@ const { connect } = require('react-redux');
 const actions = require('../redux/actions');
 
 const { scrollUp } = require('../utils/Utils');
+
+const WINNIPEG_LAT = 49.886083;
+const WINNIPEG_LNG = -97.152921;
 
 class SelectLocationScreen extends Component {
   constructor(props) {
@@ -23,6 +28,8 @@ class SelectLocationScreen extends Component {
       locationPossible: false,
       destinationVisible: false,
       continueDisabled: true,
+      originSelected: false,
+      destinationSelected: false
     };
   }
 
@@ -102,9 +109,13 @@ class SelectLocationScreen extends Component {
 
     if (service.serviceType === 'tow') {
       this.setState({
-        destinationVisible: true
+        destinationVisible: true,
+        originSelected: true,
       });
     } else {
+      this.setState({
+        originSelected: true,
+      });
       this.enableContinueButton();
     }
   }
@@ -124,7 +135,15 @@ class SelectLocationScreen extends Component {
   }
 
   render() {
-    const { locationPossible, destinationVisible, continueDisabled } = this.state;
+    const { originSelected, destinationSelected, locationPossible, destinationVisible, continueDisabled } = this.state;
+    const { service } = this.props;
+    let lat = WINNIPEG_LAT;
+    let lng = WINNIPEG_LNG;
+
+    if (service.location && service.location.location) {
+      lat = service.location.location.lat;
+      lng = service.location.location.lng;
+    }
 
     return (
       <div id="SelectLocationScreen">
@@ -141,7 +160,7 @@ class SelectLocationScreen extends Component {
               placeholder="Street address"
               autoActivateFirstSuggest
               queryDelay={250}
-              location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+              location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
               radius={60}
               ignoreBlur={false}
               onSuggestSelect={this.handleSuggestSelect.bind(this)}
@@ -167,6 +186,23 @@ class SelectLocationScreen extends Component {
                 <span className='empty-space' />
             }
           </div>
+          <div>
+            { originSelected
+              ?
+                <Map
+                  google={window.google}
+                  center={new window.google.maps.LatLng(lat, lng)}
+                  zoom={14}
+                  style={{ border: '1px solid #ff0000', height: '250px', width: '100%', position: 'relative' }}
+                >
+                  <Marker
+                    name={'Your location'}
+                    position={{ lat, lng }}
+                  />
+                </Map>
+              : null
+            }
+          </div>
 
           { destinationVisible
             ?
@@ -180,7 +216,7 @@ class SelectLocationScreen extends Component {
                   placeholder="Street address"
                   autoActivateFirstSuggest
                   queryDelay={250}
-                  location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+                  location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
                   radius={60}
                   ignoreBlur={false}
                   onSuggestSelect={this.handleDestinationSelected.bind(this)}
