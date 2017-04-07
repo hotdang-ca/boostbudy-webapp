@@ -67,7 +67,8 @@ class PaymentScreen extends Component {
       form.submit();
     };
 
-    const stripe = window.Stripe('pk_test_SKvwfkCsVJhlb4BVIyQj1gbb');
+    // TEST: pk_test_VLxCN4erED3RLFo4te6b9s9G
+    const stripe = window.Stripe('pk_live_Cn7dimIBcE7NNUSfFjOTXePl');
     const elements = stripe.elements();
 
     const style = {
