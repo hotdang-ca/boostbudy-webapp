@@ -148,7 +148,6 @@ class SelectLocationScreen extends Component {
     return (
       <div id="SelectLocationScreen">
         <div className="container">
-
           <h2>Where are you located?</h2>
           <div className='geo-input-from'>
             <Geosuggest
@@ -193,7 +192,11 @@ class SelectLocationScreen extends Component {
                   google={window.google}
                   center={new window.google.maps.LatLng(lat, lng)}
                   zoom={14}
-                  style={{ border: '1px solid #ff0000', height: '250px', width: '100%', position: 'relative' }}
+                  style={{
+                    border: '1px solid #ff0000',
+                    height: '250px',
+                    position: 'relative'
+                  }}
                 >
                   <Marker
                     name={'Your location'}
