@@ -38,7 +38,7 @@ class SelectServiceScreen extends React.Component {
           <ul className='service-list'>
             <li>
               <ServiceDescriptionItem
-                title='Jump Start'
+                title='Vehicle Boost'
                 description='Dead Battery? We will immediately get you running and on your way!' // eslint-disable-line
                 onClick={this.handleServiceClicked.bind(this, 'jump', 'Dead Battery Boost')}
               />

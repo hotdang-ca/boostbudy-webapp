@@ -64,19 +64,19 @@ class WelcomeScreen extends Component {
         <div className="sectionThree">
           <h2>The services we provide</h2>
 
-          <img src="/img/icons/battery-icon.png" />
+          <img alt="Vehicle Boost" src="/img/icons/battery-icon.png" />
           <h3>Vehicle Boost</h3>
 
-          <img src="/img/icons/tow-icon.png" />
+          <img alt="Towing" src="/img/icons/tow-icon.png" />
           <h3>Towing</h3>
 
-          <img src="/img/icons/tire-icon.png" />
+          <img alt="Tire Change" src="/img/icons/tire-icon.png" />
           <h3>Tire Change</h3>
 
-          <img src="/img/icons/lockout-icon.png" />
+          <img alt="Vehicle Lockout" src="/img/icons/lockout-icon.png" />
           <h3>Vehicle Lockout</h3>
 
-          <img src="/img/icons/fuel-icon.png" />
+          <img alt="Fuel Delivery" src="/img/icons/fuel-icon.png" />
           <h3>Fuel Delivery</h3>
 
           <div className="container">
