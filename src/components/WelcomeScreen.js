@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { browserHistory } from 'react-router';
+import axios from 'axios';
 
 import PrimaryButton from './common/PrimaryButton';
 import PulseArrow from './common/PulseArrow';
@@ -10,11 +11,20 @@ class WelcomeScreen extends Component {
   constructor(props) {
     super(props);
 
+    this.state = {
+      serviceTypes: []
+    };
+
     this.handleGetHelpClicked = this.handleGetHelpClicked.bind(this);
   }
 
   componentWillMount() {
     scrollUp();
+    axios.get('https://api.boostbuddy.ca/api/v0/service/types').then(response => {
+      this.setState({
+        serviceTypes: response.data
+      });
+    });
   }
 
   handleGetHelpClicked(clickEvent) {
@@ -64,20 +74,14 @@ class WelcomeScreen extends Component {
         <div className="sectionThree">
           <h2>The services we provide</h2>
 
-          <img alt="Vehicle Boost" src="/img/icons/battery-icon.png" />
-          <h3>Vehicle Boost</h3>
-
-          <img alt="Towing" src="/img/icons/tow-icon.png" />
-          <h3>Towing</h3>
-
-          <img alt="Tire Change" src="/img/icons/tire-icon.png" />
-          <h3>Tire Change</h3>
-
-          <img alt="Vehicle Lockout" src="/img/icons/lockout-icon.png" />
-          <h3>Vehicle Lockout</h3>
-
-          <img alt="Fuel Delivery" src="/img/icons/fuel-icon.png" />
-          <h3>Fuel Delivery</h3>
+          {
+            this.state.serviceTypes.map((type) => (
+              <span>
+                <img alt={type.display_name} src={type.icon_url} />
+                <h3>{type.display_name}</h3>
+              </span>
+            ))
+          }
 
           <div className="container">
             <PrimaryButton
