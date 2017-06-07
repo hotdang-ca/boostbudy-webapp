@@ -27,17 +27,30 @@ class ContactInfoScreen extends Component {
     scrollUp();
   }
 
-  emailIsValid(email) {
-    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    return re.test(email);
+  onFieldChanged(e) {
+    const { dispatch } = this.props;
+    switch (e.target.name) {
+      case 'firstname':
+        dispatch(actions.setFirstname(e.target.value));
+        break;
+      case 'lastname':
+        dispatch(actions.setLastname(e.target.value));
+        break;
+      case 'email':
+        dispatch(actions.setEmail(e.target.value));
+        break;
+      case 'phone':
+        dispatch(actions.setPhoneNumber(e.target.value));
+        break;
+      case 'car':
+        dispatch(actions.setCarDescription(e.target.value));
+        break;
+      default:
+        // wut?
+    }
   }
 
-  phoneIsValid(phone) {
-    const re = /^\+?1?[- ]?\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/;
-    return re.test(phone);
-  }
-
-  handleContinueClicked(e) {
+  handleContinueClicked() {
     if (!this.refs.firstname.value
         || !this.refs.lastname.value
         || !this.refs.email.value
@@ -66,7 +79,20 @@ class ContactInfoScreen extends Component {
       // still here? You're probably valid
       console.log('All fields are valid!');
 
-      const { firstname, lastname, email, phone, carDescription, serviceType, location, destination, distanceValue, needsWinch, needsFlatbed } = this.props.service;
+      const {
+        firstname,
+        lastname,
+        email,
+        phone,
+        carDescription,
+        serviceType,
+        location,
+        destination,
+        distanceValue,
+        needsWinch,
+        needsFlatbed,
+      } = this.props.service;
+
       this.setState({
         isLoading: true
       });
@@ -126,27 +152,15 @@ class ContactInfoScreen extends Component {
     }
   }
 
-  onFieldChanged(e) {
-    const { dispatch } = this.props;
-    switch (e.target.name) {
-      case 'firstname':
-        dispatch(actions.setFirstname(e.target.value));
-        break;
-      case 'lastname':
-        dispatch(actions.setLastname(e.target.value));
-        break;
-      case 'email':
-        dispatch(actions.setEmail(e.target.value));
-        break;
-      case 'phone':
-        dispatch(actions.setPhoneNumber(e.target.value));
-        break;
-      case 'car':
-        dispatch(actions.setCarDescription(e.target.value));
-        break;
-      default:
-        // wut?
-    }
+  phoneIsValid(phone) {
+    const re = /^\+?1?[- ]?\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/;
+    return re.test(phone);
+  }
+
+  emailIsValid(email) {
+    // eslint-disable-next-line
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(email);
   }
 
   loadCache() {
@@ -171,14 +185,28 @@ class ContactInfoScreen extends Component {
               <label htmlFor='firstname'>
                 First name
               </label>
-              <input ref="firstname" onChange={this.onFieldChanged.bind(this)} name='firstname' id='firstname' type='text' placeholder='First name' />
+              <input
+                ref="firstname"
+                onChange={this.onFieldChanged.bind(this)}
+                name='firstname'
+                id='firstname'
+                type='text'
+                placeholder='First name'
+              />
             </div>
 
             <div className='input-group'>
               <label htmlFor='lastname'>
                 Last name
               </label>
-              <input ref="lastname" onChange={this.onFieldChanged.bind(this)} name='lastname' id='lastname' type='text' placeholder='Last name' />
+              <input
+                ref="lastname"
+                onChange={this.onFieldChanged.bind(this)}
+                name='lastname'
+                id='lastname'
+                type='text'
+                placeholder='Last name'
+              />
             </div>
           </div>
 
@@ -187,7 +215,15 @@ class ContactInfoScreen extends Component {
               <label htmlFor='email'>
                 Email address
               </label>
-              <input ref="email" onChange={this.onFieldChanged.bind(this)} name='email' id='email' className='fullwidth' type='email' placeholder='Email address' />
+              <input
+                ref="email"
+                onChange={this.onFieldChanged.bind(this)}
+                name='email'
+                id='email'
+                className='fullwidth'
+                type='email'
+                placeholder='Email address'
+              />
             </div>
           </div>
 
@@ -196,18 +232,36 @@ class ContactInfoScreen extends Component {
               <label htmlFor='phone'>
                 Phone Number
               </label>
-              <input ref="phone" onChange={this.onFieldChanged.bind(this)} name='phone' id='phone' className='fullwidth' type='phone' placeholder='Phone Number' />
+              <input
+                ref="phone"
+                onChange={this.onFieldChanged.bind(this)}
+                name='phone'
+                id='phone'
+                className='fullwidth'
+                type='phone'
+                placeholder='Phone Number'
+              />
             </div>
           </div>
 
           <div className='contact-car'>
             <label htmlFor='car'>
               Describe your car
-            </label><br/>
-            <input ref="carDescription" onChange={this.onFieldChanged.bind(this)} name='car' id='car' className='fullwidth' type='text' placeholder='Describe your car, eg: Blue 94 Camero' />
+            </label><br />
+            <input
+              ref="carDescription"
+              onChange={this.onFieldChanged.bind(this)}
+              name='car'
+              id='car'
+              className='fullwidth'
+              type='text'
+              placeholder='Describe your car, eg: Blue 94 Camero'
+            />
           </div>
 
-          <div style={{ width: '100%', marginLeft: '16px', marginRight: '16px', marginTop: '32px' }}>
+          <div
+            style={{ width: '100%', marginLeft: '16px', marginRight: '16px', marginTop: '32px' }}
+          >
             <PrimaryButton
               additionalStyles={{ marginTop: '0px', marginLeft: '0px', marginRight: '0px' }}
               title='Continue'

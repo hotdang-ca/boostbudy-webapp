@@ -21,7 +21,7 @@ class SelectServiceScreen extends React.Component {
   componentWillMount() {
     scrollUp();
 
-    axios.get('http://localhost:9000/api/v0/service/types').then(response => {
+    axios.get('https://api.boostbuddy.ca/api/v0/service/types').then(response => {
       this.setState({
         serviceTypes: response.data
       });
