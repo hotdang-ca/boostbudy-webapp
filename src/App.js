@@ -1,21 +1,31 @@
+/* global window */
+
 import React from 'react';
 import RetinaImage from 'react-retina-image';
+import Utils from './components/Utils';
 
-const App = ({ children }) => (
-  // probably the NavBar will also go here.
+class App extends React.Component {
+  componentWillUpdate() {
+  }
 
-  <div id='App'>
-    <h1 className='hidden'>BoostBuddy</h1>
-    <div className='logo-container'>
-      <RetinaImage
-        className='logo-image'
-        src={['/img/logo.png', '/img/logo@2x.png']}
-        checkIfRetinaImgExists={false}
-      />
-    </div>
+  render() {
+    const { children } = this.props;
 
-    { children }
-  </div>
-);
+    return (
+      <div id='App'>
+        <Utils props={this.props} />
+        <h1 className='hidden'>BoostBuddy</h1>
+        <div className='logo-container'>
+          <RetinaImage
+            className='logo-image'
+            src={['/img/logo.png', '/img/logo@2x.png']}
+            checkIfRetinaImgExists={false}
+          />
+        </div>
+        { children }
+      </div>
+    );
+  }
+}
 
 export default App;
