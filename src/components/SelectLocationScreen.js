@@ -11,6 +11,9 @@ const actions = require('../redux/actions');
 
 const { scrollUp } = require('../utils/Utils');
 
+const WINNIPEG_LAT = 49.886083;
+const WINNIPEG_LNG = -97.152921;
+
 class SelectLocationScreen extends Component {
   constructor(props) {
     super(props);
@@ -26,6 +29,8 @@ class SelectLocationScreen extends Component {
       destinationVisible: false,
       originTooFar: false,
       destinationTooFar: false,
+      originValid: false,
+      destinationValid: true, // because, we may not even use this...
     };
   }
 
@@ -103,6 +108,7 @@ class SelectLocationScreen extends Component {
     this.servicableArea(suggest).then((result) => {
       this.setState({
         originTooFar: result,
+        originValid: !result,
       });
 
       if (result) {
@@ -110,9 +116,27 @@ class SelectLocationScreen extends Component {
 
         if (service.serviceType === 'tow') {
           this.setState({
-            destinationVisible: true
+            destinationVisible: true,
+            destinationValid: false,
           });
         }
+      }
+    }).catch((response, status) => {
+      console.log('google error', response, status);
+    });
+  }
+
+  handleDestinationSelected(suggest) {
+    const { dispatch } = this.props;
+
+    this.servicableArea(suggest).then((result) => {
+      this.setState({
+        destinationTooFar: result,
+        destinationValid: !result,
+      });
+
+      if (result) {
+        dispatch(actions.setDestination(suggest));
       }
     }).catch((response, status) => {
       console.log('google error', response, status);
@@ -122,10 +146,6 @@ class SelectLocationScreen extends Component {
   servicableArea(geoSuggest) {
     return new Promise((resolve, reject) => {
       const { maps } = window.google;
-
-      const WINNIPEG_LAT = 49.886083;
-      const WINNIPEG_LNG = -97.152921;
-      // TODO: make a location center of winnipeg.
 
       const WINNIPEG = new maps.LatLng(
         WINNIPEG_LAT,
@@ -164,29 +184,20 @@ class SelectLocationScreen extends Component {
     });
   }
 
-  handleDestinationSelected(suggest) {
-    const { dispatch } = this.props;
-
-    this.servicableArea(suggest).then((result) => {
-      this.setState({
-        destinationTooFar: result,
-      });
-
-      if (result) {
-        dispatch(actions.setDestination(suggest));
-      }
-    }).catch((response, status) => {
-      console.log('google error', response, status);
-    });
-  }
-
   render() {
     const {
       locationPossible,
       destinationVisible,
       originTooFar,
       destinationTooFar,
+      originValid,
+      destinationValid,
     } = this.state;
+
+    const {
+      service,
+    } = this.props;
+    console.log(service);
 
     return (
       <div id="SelectLocationScreen">
@@ -203,7 +214,7 @@ class SelectLocationScreen extends Component {
               placeholder="Street address"
               autoActivateFirstSuggest
               queryDelay={250}
-              location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+              location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
               radius={60}
               ignoreBlur={false}
               onSuggestSelect={this.handleSuggestSelect.bind(this)}
@@ -252,7 +263,7 @@ class SelectLocationScreen extends Component {
                   placeholder="Street address"
                   autoActivateFirstSuggest
                   queryDelay={250}
-                  location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+                  location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
                   radius={60}
                   ignoreBlur={false}
                   onSuggestSelect={this.handleDestinationSelected.bind(this)}
@@ -285,7 +296,7 @@ class SelectLocationScreen extends Component {
           <PrimaryButton
             title='Continue'
             onClick={this.onContinueClicked}
-            disabled={originTooFar || destinationTooFar}
+            disabled={originTooFar || destinationTooFar || !(originValid && destinationValid)}
             additionalStyles={{ marginTop: '64px' }}
           />
         </div> {/* container */}
