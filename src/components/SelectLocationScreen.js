@@ -45,7 +45,6 @@ class SelectLocationScreen extends Component {
 
       if (service.location && service.location.label) {
         if (service.location.label.length > 0) {
-          console.log(service.location);
           this.refs.locationSuggestion.update(service.location.label);
           this.refs.locationSuggestion.blur();
           this.handleSuggestSelect(service.location);
@@ -76,14 +75,12 @@ class SelectLocationScreen extends Component {
   onLocateMeClicked() {
     navigator.geolocation.getCurrentPosition((position => { // eslint-disable-line
       const { coords } = position;
-      console.log('position', position);
 
       const geocoder = new window.google.maps.Geocoder();
       const latlng = new window.google.maps.LatLng(coords.latitude, coords.longitude);
 
       geocoder.geocode({ location: latlng }, (results, status) => {
         if (status === 'OK') {
-          console.log('results', results);
           if (results[0]) {
             const nearestAddress = results[0].formatted_address;
             this.refs.locationSuggestion.update(nearestAddress);
@@ -193,11 +190,6 @@ class SelectLocationScreen extends Component {
       originValid,
       destinationValid,
     } = this.state;
-
-    const {
-      service,
-    } = this.props;
-    console.log(service);
 
     return (
       <div id="SelectLocationScreen">
