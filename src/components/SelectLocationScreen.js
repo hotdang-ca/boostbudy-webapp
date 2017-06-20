@@ -1,3 +1,5 @@
+/* global window */
+
 import React, { Component } from 'react';
 import Geosuggest from 'react-geosuggest';
 import { browserHistory } from 'react-router';
@@ -9,6 +11,9 @@ const actions = require('../redux/actions');
 
 const { scrollUp } = require('../utils/Utils');
 
+const WINNIPEG_LAT = 49.886083;
+const WINNIPEG_LNG = -97.152921;
+
 class SelectLocationScreen extends Component {
   constructor(props) {
     super(props);
@@ -17,12 +22,15 @@ class SelectLocationScreen extends Component {
     this.handleDestinationSelected = this.handleDestinationSelected.bind(this);
     this.onLocateMeClicked = this.onLocateMeClicked.bind(this);
     this.onContinueClicked = this.onContinueClicked.bind(this);
-    this.enableContinueButton = this.enableContinueButton.bind(this);
+    this.servicableArea = this.servicableArea.bind(this);
 
     this.state = {
       locationPossible: false,
       destinationVisible: false,
-      continueDisabled: true,
+      originTooFar: false,
+      destinationTooFar: false,
+      originValid: false,
+      destinationValid: true, // because, we may not even use this...
     };
   }
 
@@ -96,35 +104,100 @@ class SelectLocationScreen extends Component {
 
   handleSuggestSelect(suggest) {
     const { dispatch, service } = this.props;
-    dispatch(actions.setLocation(suggest));
 
-    console.log(service.serviceType);
-
-    if (service.serviceType === 'tow') {
+    this.servicableArea(suggest).then((result) => {
       this.setState({
-        destinationVisible: true
+        originTooFar: result,
+        originValid: !result,
       });
-    } else {
-      this.enableContinueButton();
-    }
+
+      if (result) {
+        dispatch(actions.setLocation(suggest));
+
+        if (service.serviceType === 'tow') {
+          this.setState({
+            destinationVisible: true,
+            destinationValid: false,
+          });
+        }
+      }
+    }).catch((response, status) => {
+      console.log('google error', response, status);
+    });
   }
 
   handleDestinationSelected(suggest) {
     const { dispatch } = this.props;
-    dispatch(actions.setDestination(suggest));
 
-    this.enableContinueButton();
+    this.servicableArea(suggest).then((result) => {
+      this.setState({
+        destinationTooFar: result,
+        destinationValid: !result,
+      });
+
+      if (result) {
+        dispatch(actions.setDestination(suggest));
+      }
+    }).catch((response, status) => {
+      console.log('google error', response, status);
+    });
   }
 
-  enableContinueButton() {
-    console.log('setting continue');
-    this.setState({
-      continueDisabled: false
+  servicableArea(geoSuggest) {
+    return new Promise((resolve, reject) => {
+      const { maps } = window.google;
+
+      const WINNIPEG = new maps.LatLng(
+        WINNIPEG_LAT,
+        WINNIPEG_LNG);
+
+      const destination = new maps.LatLng(
+        geoSuggest.location.lat,
+        geoSuggest.location.lng);
+
+      // TODO: determine if geoSuggest is within range.
+      const distanceService = new maps.DistanceMatrixService();
+
+      distanceService.getDistanceMatrix({
+        origins: [WINNIPEG],
+        destinations: [destination],
+        travelMode: 'DRIVING',
+        drivingOptions: {
+          departureTime: new Date(Date.now() + (60 * 15 * 1000)),
+          trafficModel: 'pessimistic'
+        },
+        avoidHighways: false,
+        avoidTolls: true,
+      }, (response, status) => {
+        if (status === 'OK') {
+          if (response.rows) {
+            if (response.rows[0].elements && response.rows[0].elements.length > 0) {
+              const directions = response.rows[0].elements[0];
+              const distanceInKm = directions.distance.value / 1000;
+              resolve(distanceInKm > 50);
+            }
+          }
+        } else {
+          reject(response, status);
+        }
+      });
     });
   }
 
   render() {
-    const { locationPossible, destinationVisible, continueDisabled } = this.state;
+    const {
+      locationPossible,
+      destinationVisible,
+      originTooFar,
+      destinationTooFar,
+      originValid,
+      destinationValid,
+    } = this.state;
+
+    const {
+      service,
+    } = this.props;
+    console.log(service);
 
     return (
       <div id="SelectLocationScreen">
@@ -141,7 +214,7 @@ class SelectLocationScreen extends Component {
               placeholder="Street address"
               autoActivateFirstSuggest
               queryDelay={250}
-              location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+              location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
               radius={60}
               ignoreBlur={false}
               onSuggestSelect={this.handleSuggestSelect.bind(this)}
@@ -168,6 +241,16 @@ class SelectLocationScreen extends Component {
             }
           </div>
 
+          <div style={{ textAlign: 'center' }}>
+            {
+              originTooFar
+              ? <h3>
+                  <strong>That location is not<br />in our service area<br /><br />:(</strong>
+                </h3>
+              : null
+            }
+          </div>
+
           { destinationVisible
             ?
             <div>
@@ -180,7 +263,7 @@ class SelectLocationScreen extends Component {
                   placeholder="Street address"
                   autoActivateFirstSuggest
                   queryDelay={250}
-                  location={new window.google.maps.LatLng(49.886083, -97.152921)} // eslint-disable-line
+                  location={new window.google.maps.LatLng(WINNIPEG_LAT, WINNIPEG_LNG)} // eslint-disable-line
                   radius={60}
                   ignoreBlur={false}
                   onSuggestSelect={this.handleDestinationSelected.bind(this)}
@@ -198,13 +281,22 @@ class SelectLocationScreen extends Component {
                 />
                 <span className='empty-space' />
               </div>
+              <div style={{ textAlign: 'center' }}>
+                {
+                  destinationTooFar
+                  ? <h3>
+                      <strong>That location is not<br />in our service area<br /><br />:(</strong>
+                    </h3>
+                  : null
+                }
+              </div>
             </div>
             : null
           }
           <PrimaryButton
             title='Continue'
             onClick={this.onContinueClicked}
-            disabled={continueDisabled}
+            disabled={originTooFar || destinationTooFar || !(originValid && destinationValid)}
             additionalStyles={{ marginTop: '64px' }}
           />
         </div> {/* container */}
