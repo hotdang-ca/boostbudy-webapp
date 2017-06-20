@@ -19,14 +19,13 @@ class SelectLocationScreen extends Component {
     this.handleDestinationSelected = this.handleDestinationSelected.bind(this);
     this.onLocateMeClicked = this.onLocateMeClicked.bind(this);
     this.onContinueClicked = this.onContinueClicked.bind(this);
-    this.enableContinueButton = this.enableContinueButton.bind(this);
     this.servicableArea = this.servicableArea.bind(this);
 
     this.state = {
       locationPossible: false,
       destinationVisible: false,
-      continueDisabled: true,
-      tooFar: false,
+      originTooFar: false,
+      destinationTooFar: false,
     };
   }
 
@@ -100,12 +99,10 @@ class SelectLocationScreen extends Component {
 
   handleSuggestSelect(suggest) {
     const { dispatch, service } = this.props;
-    console.log(suggest);
-    // TODO: is this close enough?
 
     this.servicableArea(suggest).then((result) => {
       this.setState({
-        tooFar: result,
+        originTooFar: result,
       });
 
       if (result) {
@@ -115,8 +112,6 @@ class SelectLocationScreen extends Component {
           this.setState({
             destinationVisible: true
           });
-        } else {
-          this.enableContinueButton();
         }
       }
     }).catch((response, status) => {
@@ -171,20 +166,27 @@ class SelectLocationScreen extends Component {
 
   handleDestinationSelected(suggest) {
     const { dispatch } = this.props;
-    dispatch(actions.setDestination(suggest));
 
-    this.enableContinueButton();
-  }
+    this.servicableArea(suggest).then((result) => {
+      this.setState({
+        destinationTooFar: result,
+      });
 
-  enableContinueButton() {
-    console.log('setting continue');
-    this.setState({
-      continueDisabled: false
+      if (result) {
+        dispatch(actions.setDestination(suggest));
+      }
+    }).catch((response, status) => {
+      console.log('google error', response, status);
     });
   }
 
   render() {
-    const { locationPossible, destinationVisible, continueDisabled, tooFar } = this.state;
+    const {
+      locationPossible,
+      destinationVisible,
+      originTooFar,
+      destinationTooFar,
+    } = this.state;
 
     return (
       <div id="SelectLocationScreen">
@@ -230,7 +232,7 @@ class SelectLocationScreen extends Component {
 
           <div style={{ textAlign: 'center' }}>
             {
-              tooFar
+              originTooFar
               ? <h3>
                   <strong>That location is not<br />in our service area<br /><br />:(</strong>
                 </h3>
@@ -268,13 +270,22 @@ class SelectLocationScreen extends Component {
                 />
                 <span className='empty-space' />
               </div>
+              <div style={{ textAlign: 'center' }}>
+                {
+                  destinationTooFar
+                  ? <h3>
+                      <strong>That location is not<br />in our service area<br /><br />:(</strong>
+                    </h3>
+                  : null
+                }
+              </div>
             </div>
             : null
           }
           <PrimaryButton
             title='Continue'
             onClick={this.onContinueClicked}
-            disabled={continueDisabled || tooFar}
+            disabled={originTooFar || destinationTooFar}
             additionalStyles={{ marginTop: '64px' }}
           />
         </div> {/* container */}
