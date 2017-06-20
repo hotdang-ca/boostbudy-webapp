@@ -9,7 +9,7 @@ class GoogleAnalytics extends Component {
   };
 
   static defaultProps = {
-    property: 'UA-101248324-1'
+    property: 'UA-97235928-1' // UA-101248324-1 DEV
   };
 
   componentWillReceiveProps(nextProps) {
