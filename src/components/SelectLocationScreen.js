@@ -1,3 +1,5 @@
+/* global window */
+
 import React, { Component } from 'react';
 import Geosuggest from 'react-geosuggest';
 import { browserHistory } from 'react-router';
@@ -18,11 +20,13 @@ class SelectLocationScreen extends Component {
     this.onLocateMeClicked = this.onLocateMeClicked.bind(this);
     this.onContinueClicked = this.onContinueClicked.bind(this);
     this.enableContinueButton = this.enableContinueButton.bind(this);
+    this.servicableArea = this.servicableArea.bind(this);
 
     this.state = {
       locationPossible: false,
       destinationVisible: false,
       continueDisabled: true,
+      tooFar: false,
     };
   }
 
@@ -96,17 +100,73 @@ class SelectLocationScreen extends Component {
 
   handleSuggestSelect(suggest) {
     const { dispatch, service } = this.props;
-    dispatch(actions.setLocation(suggest));
+    console.log(suggest);
+    // TODO: is this close enough?
 
-    console.log(service.serviceType);
-
-    if (service.serviceType === 'tow') {
+    this.servicableArea(suggest).then((result) => {
       this.setState({
-        destinationVisible: true
+        tooFar: result,
       });
-    } else {
-      this.enableContinueButton();
-    }
+
+      if (result) {
+        dispatch(actions.setLocation(suggest));
+
+        if (service.serviceType === 'tow') {
+          this.setState({
+            destinationVisible: true
+          });
+        } else {
+          this.enableContinueButton();
+        }
+      }
+    }).catch((response, status) => {
+      console.log('google error', response, status);
+    });
+  }
+
+  servicableArea(geoSuggest) {
+    return new Promise((resolve, reject) => {
+      const { maps } = window.google;
+
+      const WINNIPEG_LAT = 49.886083;
+      const WINNIPEG_LNG = -97.152921;
+      // TODO: make a location center of winnipeg.
+
+      const WINNIPEG = new maps.LatLng(
+        WINNIPEG_LAT,
+        WINNIPEG_LNG);
+
+      const destination = new maps.LatLng(
+        geoSuggest.location.lat,
+        geoSuggest.location.lng);
+
+      // TODO: determine if geoSuggest is within range.
+      const distanceService = new maps.DistanceMatrixService();
+
+      distanceService.getDistanceMatrix({
+        origins: [WINNIPEG],
+        destinations: [destination],
+        travelMode: 'DRIVING',
+        drivingOptions: {
+          departureTime: new Date(Date.now() + (60 * 15 * 1000)),
+          trafficModel: 'pessimistic'
+        },
+        avoidHighways: false,
+        avoidTolls: true,
+      }, (response, status) => {
+        if (status === 'OK') {
+          if (response.rows) {
+            if (response.rows[0].elements && response.rows[0].elements.length > 0) {
+              const directions = response.rows[0].elements[0];
+              const distanceInKm = directions.distance.value / 1000;
+              resolve(distanceInKm > 50);
+            }
+          }
+        } else {
+          reject(response, status);
+        }
+      });
+    });
   }
 
   handleDestinationSelected(suggest) {
@@ -124,7 +184,7 @@ class SelectLocationScreen extends Component {
   }
 
   render() {
-    const { locationPossible, destinationVisible, continueDisabled } = this.state;
+    const { locationPossible, destinationVisible, continueDisabled, tooFar } = this.state;
 
     return (
       <div id="SelectLocationScreen">
@@ -168,6 +228,16 @@ class SelectLocationScreen extends Component {
             }
           </div>
 
+          <div style={{ textAlign: 'center' }}>
+            {
+              tooFar
+              ? <h3>
+                  <strong>That location is not<br />in our service area<br /><br />:(</strong>
+                </h3>
+              : null
+            }
+          </div>
+
           { destinationVisible
             ?
             <div>
@@ -204,7 +274,7 @@ class SelectLocationScreen extends Component {
           <PrimaryButton
             title='Continue'
             onClick={this.onContinueClicked}
-            disabled={continueDisabled}
+            disabled={continueDisabled || tooFar}
             additionalStyles={{ marginTop: '64px' }}
           />
         </div> {/* container */}

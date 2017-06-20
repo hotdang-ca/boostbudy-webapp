@@ -1,3 +1,5 @@
+/* global window */
+
 import React, { Component } from 'react';
 import { browserHistory } from 'react-router';
 
@@ -89,7 +91,14 @@ class ConfirmMapScreen extends Component {
                 const distanceInKm = distanceValue / 1000;
 
                 // 2, 4, 5, 10, 20
-                staticImageUrl += `&zoom=${distanceInKm < 2 ? '16' : distanceInKm < 6 ? '14' : distanceInKm < 10 ? '13' : distanceInKm > 30 ? '11' : '12'}`;
+                staticImageUrl += `&zoom=${distanceInKm < 2 // eslint-disable-line no-nested-ternary
+                  ? '16'
+                  : distanceInKm < 6 // eslint-disable-line no-nested-ternary
+                    ? '14'
+                    : distanceInKm < 10 // eslint-disable-line no-nested-ternary
+                      ? '13'
+                      : distanceInKm > 30 ? '11' 
+                  : '12'}`;
                 dispatch(actions.setDistanceValue(distanceValue));
 
                 this.setState({
