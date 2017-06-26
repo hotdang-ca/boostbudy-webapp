@@ -35,7 +35,6 @@ class SelectLocationScreen extends Component {
   }
 
   componentWillMount() {
-    console.log('willMount');
     scrollUp();
   }
 
@@ -104,8 +103,8 @@ class SelectLocationScreen extends Component {
 
     this.servicableArea(suggest).then((result) => {
       this.setState({
-        originTooFar: result,
-        originValid: !result,
+        originTooFar: !result,
+        originValid: result,
       });
 
       if (result) {
@@ -128,8 +127,8 @@ class SelectLocationScreen extends Component {
 
     this.servicableArea(suggest).then((result) => {
       this.setState({
-        destinationTooFar: result,
-        destinationValid: !result,
+        destinationTooFar: !result,
+        destinationValid: result,
       });
 
       if (result) {
@@ -171,7 +170,7 @@ class SelectLocationScreen extends Component {
             if (response.rows[0].elements && response.rows[0].elements.length > 0) {
               const directions = response.rows[0].elements[0];
               const distanceInKm = directions.distance.value / 1000;
-              resolve(distanceInKm > 50);
+              resolve(distanceInKm < 50);
             }
           }
         } else {
