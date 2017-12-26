@@ -23,7 +23,7 @@ class SelectServiceScreen extends React.Component {
 
     axios.get('https://api.boostbuddy.ca/api/v0/service/types').then(response => {
       this.setState({
-        serviceTypes: response.data
+        serviceTypes: undefined,
       });
     });
   }
@@ -51,7 +51,7 @@ class SelectServiceScreen extends React.Component {
         <div className="container">
           <ul className='service-list'>
             {
-              this.state.serviceTypes.map((type, i) => (
+              this.state.serviceTypes && this.state.serviceTypes.map((type, i) => (
                 <ServiceDescriptionItem
                   key={i}
                   title={type.display_name}
@@ -59,6 +59,11 @@ class SelectServiceScreen extends React.Component {
                   onClick={this.handleServiceClicked.bind(this, type.name, type.display_name)}
                 />
               ))
+            }
+            {
+              !this.state.serviceTypes
+              ? <em>Sorry, no service available at this time.</em>
+              : null
             }
           </ul>
         </div>
