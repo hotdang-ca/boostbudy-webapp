@@ -23,7 +23,7 @@ class SelectServiceScreen extends React.Component {
 
     axios.get('https://api.boostbuddy.ca/api/v0/service/types').then(response => {
       this.setState({
-        serviceTypes: undefined,
+        serviceTypes: response.data,
       });
     });
   }
